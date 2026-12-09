@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CQMS — Create / Edit User</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8a29327c26689678===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#122B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#193150',
+        'on-primary-container': '#D4E3FF',
+        'primary-90': '#D4E3FF',
+        'primary-10': '#001C3A',
+        'secondary': '#AB3600',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCF',
+        'on-secondary-container': '#5C1900',
+        'tertiary': '#241200',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDF',
+        'on-tertiary-container': '#472A03',
+        'background': '#F4F6F9',
+        'on-background': '#0B1C30',
+        'surface': '#F4F6F9',
+        'surface-dim': '#E5EEFF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EB',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#B1C8EF',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'info': '#2151DA',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCE1FF',
+        'on-info-container': '#001551',
+        'assigned': '#7331DF',
+        'on-assigned': '#FFFFFF',
+        'assigned-container': '#EBDDFF',
+        'on-assigned-container': '#250059',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#95F8A7',
+        'on-success-container': '#00210A',
+        'warning': '#A73A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCE',
+        'on-warning-container': '#370E00',
+        'shadow': '#0B1C30',
+        'scrim': '#0B1C30',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-container">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-primary-container">
+        <div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">engineering</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-primary tracking-tight" data-design-text-token="title-lg">CQMS</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Enterprise Quality</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-gutter-md flex flex-col gap-1">
+        <a href="#dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#projects" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-lg">Projects &amp; Sites</span>
+        </a>
+        <a href="#issues" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">report_problem</span>
+          <span data-design-text-token="label-lg">Issues / Incidents</span>
+        </a>
+        <a href="#ncr" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_late</span>
+          <span data-design-text-token="label-lg">NCR Management</span>
+        </a>
+        <a href="#evidence" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-lg">Evidence</span>
+        </a>
+        <a href="#ai-ppe" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          <span data-design-text-token="label-lg">AI Vision PPE</span>
+        </a>
+        <a href="#users" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg">User Management</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Contextual Header -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-on-surface-variant min-w-0">
+          <a href="#users" class="font-body text-body-sm hover:text-primary whitespace-nowrap shrink-0" data-design-text-token="body-sm">User Management</a>
+          <span class="material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Edit User · Elena Vance</span>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">AD</span>
+          <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Hoang Gia Bao</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-4xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <section>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Edit User Access</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-1 text-balance" data-design-text-token="body-md">
+            Configure user role and explicit project-to-site access scope.
+          </p>
+        </section>
+
+        <form class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+
+          <!-- Account Details -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="full-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</label>
+              <input id="full-name" type="text" value="Elena Vance" class="rounded border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</label>
+              <input id="email" type="email" value="elena.vance@cqms.vn" class="rounded border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="role" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Role</label>
+              <select id="role" class="rounded border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option>Technical Staff</option>
+                <option selected>QA/QC Engineer</option>
+                <option>Site Commander</option>
+                <option>Management</option>
+                <option>Administrator</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="account-status" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Account Status</label>
+              <select id="account-status" class="rounded border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option selected>Active</option>
+                <option>Inactive</option>
+                <option>Suspended</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Clear Project & Site Access Scope -->
+          <section aria-label="Project and Site Access Scope" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Project &amp; Site Access Scope</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Users can only view and act on issues, NCRs, and evidence within their assigned projects and sites.
+              </p>
+            </div>
+
+            <!-- Project 1 + Nested Sites -->
+            <div class="border border-outline-variant rounded-md p-gutter-md bg-surface/40 flex flex-col gap-gutter-sm">
+              <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">PRJ-VN-01 · Vinhomes Grand Park — Phase 3</span>
+                </span>
+                <span class="px-2 py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Project Access Granted</span>
+              </label>
+
+              <div class="pl-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-1">
+                <label class="flex items-center gap-2 p-2.5 rounded border border-primary/40 bg-surface-container-lowest cursor-pointer">
+                  <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">SITE-HCM-01 · Tower S10</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded border border-primary/40 bg-surface-container-lowest cursor-pointer">
+                  <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">SITE-HCM-02 · Podium B2</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Project 2 + Nested Sites -->
+            <div class="border border-outline-variant rounded-md p-gutter-md bg-surface/40 flex flex-col gap-gutter-sm">
+              <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" class="rounded text-primary focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">PRJ-VN-02 · HCMC Metro Depot</span>
+                </span>
+                <span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">No Access</span>
+              </label>
+
+              <div class="pl-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-1">
+                <label class="flex items-center gap-2 p-2.5 rounded border border-outline-variant bg-surface-container-lowest cursor-pointer">
+                  <input type="checkbox" class="rounded text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SITE-HCM-03 · Concourse L2</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded border border-outline-variant bg-surface-container-lowest cursor-pointer">
+                  <input type="checkbox" class="rounded text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SITE-HCM-04 · Maintenance Bay</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Form Actions -->
+          <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+            <a href="#users" class="px-gutter-md py-gutter-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </a>
+            <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-95 shadow-sm">
+              <span data-design-text-token="label-lg">Save</span>
+            </button>
+          </div>
+
+        </form>
+
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

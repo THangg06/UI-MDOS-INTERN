@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — CQMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8a29327c26689678===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#122B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#193150',
+        'on-primary-container': '#D4E3FF',
+        'primary-90': '#D4E3FF',
+        'primary-10': '#001C3A',
+        'secondary': '#AB3600',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCF',
+        'on-secondary-container': '#5C1900',
+        'tertiary': '#241200',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDF',
+        'on-tertiary-container': '#472A03',
+        'background': '#F4F6F9',
+        'on-background': '#0B1C30',
+        'surface': '#F4F6F9',
+        'surface-dim': '#E5EEFF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EB',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#B1C8EF',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'info': '#2151DA',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCE1FF',
+        'on-info-container': '#001551',
+        'assigned': '#7331DF',
+        'on-assigned': '#FFFFFF',
+        'assigned-container': '#EBDDFF',
+        'on-assigned-container': '#250059',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#95F8A7',
+        'on-success-container': '#00210A',
+        'warning': '#A73A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCE',
+        'on-warning-container': '#370E00',
+        'shadow': '#0B1C30',
+        'scrim': '#0B1C30',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+
+    <!-- Left Section: Enterprise Brand & Architectural Site Context -->
+    <section aria-label="Product Identity" class="relative overflow-hidden bg-primary text-on-primary p-gutter-lg lg:p-gutter-xl flex flex-col justify-between min-h-[240px] lg:min-h-screen">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsRWr5eltkbsYVOfl_q0qzviMidmnLt24xaQYq68p1n4adulRtKkVWJ22ew3cBSgDDD-8YxLB8mroW63WWFB9jOzkRSIE1v4vfie13c-A7YDVE6PinNVgFjeAkNlqKPsJKdWCgAnb-q-n_15IuDYY9JVu7mL8xqQ3oezpHDEJEPCSGJ0dtV0S7SvWv3WiI8QdB3Ovq5Cw2082f-KTmmFVql1d-yel7cuolMmF3MPR9tUaeINmn865Rt5VrRmiMNZ-M" alt="Commercial steel-and-concrete construction site at dusk" class="absolute inset-0 w-full h-full object-cover opacity-30" data-stitch-original-src="7b2201f980d80ea4===../../images/cqms_site_architecture.jpg">
+      <div class="absolute inset-0 bg-primary/70"></div>
+
+      <!-- Top Brand Mark -->
+      <div class="relative z-10 flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">engineering</span>
+        </div>
+        <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">CQMS</span>
+      </div>
+
+      <!-- Product Name & Short Description -->
+      <div class="relative z-10 max-w-md my-auto py-gutter-lg">
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-primary text-balance mb-gutter-sm" data-design-text-token="display-lg">
+          Construction Quality Management System
+        </h1>
+        <p class="font-body text-body-lg text-on-primary-container text-pretty" data-design-text-token="body-lg">
+          Construction Quality and Safety Management
+        </p>
+      </div>
+
+      <!-- Subtle Enterprise Footer -->
+      <div class="relative z-10 flex items-center gap-gutter-sm text-on-primary-container">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">Enterprise Site Governance &amp; Audit Platform</span>
+      </div>
+    </section>
+
+    <!-- Right Section: Authentication Form -->
+    <section aria-label="Sign In Form" class="bg-surface flex items-center justify-center p-gutter-md sm:p-gutter-xl min-h-screen">
+      <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+
+        <header class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Welcome back</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Sign in with your enterprise credentials to continue.
+          </p>
+        </header>
+
+        <!-- Form-level Error State (hidden until triggered) -->
+        <div id="auth-error-banner" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="hidden items-start gap-gutter-sm px-gutter-md py-3 rounded-md border border-outline-variant bg-error-container text-on-error-container">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="auth-error-message" class="font-body text-body-sm" data-design-text-token="body-sm">
+            Please correct the highlighted fields before signing in.
+          </span>
+        </div>
+
+        <form id="login-form" novalidate class="flex flex-col gap-gutter-md">
+
+          <!-- Email Field -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email address</span>
+            <input id="email-input" type="email" autocomplete="email" required placeholder="name@company.com" aria-describedby="email-error" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+            <span id="email-error" role="alert" class="hidden items-center gap-1 font-body text-body-sm text-error" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              <span>Enter a valid work email address.</span>
+            </span>
+          </label>
+
+          <!-- Password Field with Show/Hide Toggle -->
+          <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+            <label for="password-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+            <div class="relative flex items-center">
+              <input id="password-input" type="password" autocomplete="current-password" required placeholder="Enter your password" aria-describedby="password-error" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-10 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+              <button id="toggle-password" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="password-error" role="alert" class="hidden items-center gap-1 font-body text-body-sm text-error" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              <span>Password must be at least 8 characters.</span>
+            </span>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="flex items-center justify-between gap-gutter-sm pt-1">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input id="remember-me" type="checkbox" class="w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Remember me</span>
+            </label>
+
+            <a href="#forgot-password" class="font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+              <span data-design-text-token="label-md">Forgot password?</span>
+            </a>
+          </div>
+
+          <!-- Primary Sign In Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </button>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('email-input');
+      const passwordInput = document.getElementById('password-input');
+      const emailError = document.getElementById('email-error');
+      const passwordError = document.getElementById('password-error');
+      const errorBanner = document.getElementById('auth-error-banner');
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-pressed', String(isHidden));
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+      });
+
+      function setFieldError(input, errorEl, hasError) {
+        if (hasError) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.remove('border-outline-variant');
+          input.classList.add('border-error');
+          errorEl.classList.remove('hidden');
+          errorEl.classList.add('inline-flex');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-error');
+          input.classList.add('border-outline-variant');
+          errorEl.classList.add('hidden');
+          errorEl.classList.remove('inline-flex');
+        }
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const emailVal = emailInput.value.trim();
+        const passwordVal = passwordInput.value;
+        const emailInvalid = !emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+        const passwordInvalid = !passwordVal || passwordVal.length < 8;
+
+        setFieldError(emailInput, emailError, emailInvalid);
+        setFieldError(passwordInput, passwordError, passwordInvalid);
+
+        if (emailInvalid || passwordInvalid) {
+          errorBanner.classList.remove('hidden');
+          errorBanner.classList.add('flex');
+        } else {
+          errorBanner.classList.add('hidden');
+          errorBanner.classList.remove('flex');
+        }
+      });
+    })();
+  </script>
+
+
+
+</body></html>

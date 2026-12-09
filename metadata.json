@@ -1,0 +1,6 @@
+{
+  "name": "CQMS — Construction Quality Management System",
+  "description": "Enterprise construction quality and safety management platform for projects, sites, issues, NCR workflows, and PPE compliance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

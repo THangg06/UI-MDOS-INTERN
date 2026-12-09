@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CQMS — Upload Evidence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8a29327c26689678===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#122B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#193150',
+        'on-primary-container': '#D4E3FF',
+        'primary-90': '#D4E3FF',
+        'primary-10': '#001C3A',
+        'secondary': '#AB3600',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCF',
+        'on-secondary-container': '#5C1900',
+        'tertiary': '#241200',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDF',
+        'on-tertiary-container': '#472A03',
+        'background': '#F4F6F9',
+        'on-background': '#0B1C30',
+        'surface': '#F4F6F9',
+        'surface-dim': '#E5EEFF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EB',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#B1C8EF',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'info': '#2151DA',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCE1FF',
+        'on-info-container': '#001551',
+        'assigned': '#7331DF',
+        'on-assigned': '#FFFFFF',
+        'assigned-container': '#EBDDFF',
+        'on-assigned-container': '#250059',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#95F8A7',
+        'on-success-container': '#00210A',
+        'warning': '#A73A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCE',
+        'on-warning-container': '#370E00',
+        'shadow': '#0B1C30',
+        'scrim': '#0B1C30',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-container">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-primary-container">
+        <div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">engineering</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-primary tracking-tight" data-design-text-token="title-lg">CQMS</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Enterprise Quality</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-gutter-md flex flex-col gap-1">
+        <a href="#dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#projects" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-lg">Projects &amp; Sites</span>
+        </a>
+        <a href="#issues" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">report_problem</span>
+          <span data-design-text-token="label-lg">Issues / Incidents</span>
+        </a>
+        <a href="#ncr" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_late</span>
+          <span data-design-text-token="label-lg">NCR Management</span>
+        </a>
+        <a href="#evidence" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-lg">Evidence</span>
+        </a>
+        <a href="#ai-ppe" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-lg">AI Vision PPE</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-lg">Reports</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Contextual Header -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-on-surface-variant min-w-0">
+          <a href="#evidence" class="font-body text-body-sm hover:text-primary whitespace-nowrap shrink-0" data-design-text-token="body-sm">Evidence</a>
+          <span class="material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Upload Evidence</span>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">EV</span>
+          <span class="hidden md:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Elena Vance</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-4xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <section>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Upload Evidence</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">
+            Attach inspection photos, corrective action proof, or AI detection snapshots to an issue or NCR.
+          </p>
+        </section>
+
+        <!-- Reusable Evidence Upload Card -->
+        <form class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+
+          <!-- Context & Evidence Type Classification -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="related-record" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Related Issue / NCR</label>
+              <select id="related-record" class="rounded border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option selected>NCR-2026-041 · Insufficient rebar cover on Pier B-12</option>
+                <option>NCR-2026-040 · MEP conduit clash at Concourse L2</option>
+                <option>ISS-2026-148 · Missing reflective vest in Zone A</option>
+              </select>
+            </div>
+
+            <fieldset class="flex flex-col gap-1.5">
+              <legend class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Evidence Type</legend>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <label class="flex items-center gap-2 px-3 py-2.5 rounded border border-outline-variant bg-surface/50 cursor-pointer">
+                  <input type="radio" name="evidence-type" value="original" class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md text-on-surface whitespace-nowrap" data-design-text-token="label-md">Original Evidence</span>
+                </label>
+                <label class="flex items-center gap-2 px-3 py-2.5 rounded border-2 border-primary bg-primary-90/30 cursor-pointer">
+                  <input type="radio" name="evidence-type" value="corrective" checked class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md text-primary whitespace-nowrap" data-design-text-token="label-md">Corrective Action Evidence</span>
+                </label>
+                <label class="flex items-center gap-2 px-3 py-2.5 rounded border border-outline-variant bg-surface/50 cursor-pointer">
+                  <input type="radio" name="evidence-type" value="ai" class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md text-on-surface whitespace-nowrap" data-design-text-token="label-md">AI Detection Image</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div class="border-2 border-dashed border-outline-variant rounded-md p-gutter-lg bg-surface/50 flex flex-col items-center justify-center text-center gap-gutter-sm">
+            <div class="w-12 h-12 rounded-full bg-primary-90/60 text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_upload</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Drop evidence files here</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+                Supported formats: JPG, PNG, PDF · Maximum 10 MB per file
+              </p>
+            </div>
+            <label class="mt-1 inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+              <span data-design-text-token="label-md">Browse Files</span>
+              <input type="file" multiple class="sr-only">
+            </label>
+          </div>
+
+          <!-- Validation Error Banner -->
+          <div role="alert" class="flex items-start gap-gutter-sm px-gutter-md py-3 rounded-md border border-error bg-error-container text-on-error-container">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-md" data-design-text-token="label-md">1 file could not be added</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">
+                <span class="font-mono text-mono-sm">tower-s10-scan-raw.tiff</span> exceeds the 10 MB limit and is not a supported format (JPG, PNG, PDF).
+              </span>
+            </div>
+          </div>
+
+          <!-- Upload Queue with Previews, Progress & Remove Action -->
+          <section aria-label="Selected Files" class="flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Attached Files (2)</h2>
+
+            <!-- Item 1: Completed -->
+            <div class="border border-outline-variant rounded-md p-gutter-sm flex flex-col sm:flex-row sm:items-center gap-gutter-md bg-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYCm2G3JmTY0Whw8mgv1Ftqn8f8CFWehaYLTpTIMswZdsqh3-3EilKUINZaAhIbVVHe64sYIz9mHa75_BdlMG673xo1GKBO2B2bWXO77ZMAcneLPwcs9iIRWuC_dIGdXw8QN38-MGMFc0ElOczQ94TS02qM_tBu3gkZdYkld0kFkPfnFPn30rxvzsbiY-xAFXsVQ1tyAG0H4kO7r0idWu2sMhWicPNqRYqCWnhjjOGK9x8wTOPMQiWetG1jUhCFg" alt="Preview of pier-b12-spacers-installed.jpg" class="w-16 h-16 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="73cdecf7d7a8feca===../../images/evidence_rebar_fixed.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">pier-b12-spacers-installed.jpg</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Corrective Action Evidence</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-variant overflow-hidden">
+                  <div class="h-full bg-success w-full"></div>
+                </div>
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1.84 MB · 100% Uploaded</span>
+                  <button type="button" class="inline-flex items-center gap-1 text-error font-label text-label-sm hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                    <span data-design-text-token="label-sm">Remove</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2: Uploading in Progress -->
+            <div class="border border-outline-variant rounded-md p-gutter-sm flex flex-col sm:flex-row sm:items-center gap-gutter-md bg-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEu-3U4odymSyyokA5mSglPSzu2h0pgy2vQLnZC2KqqJw_MjNEhShWdyAa75q8Cx6VxJ40cjaIh52ZO82RcWcubDB47xEolD_n4auIDYFih5RlAZOLuNE_fclUY0PRmQag9aqsCJcUNa8IYxz8fPtXp3R-SL4pRU7RZUeVvqfMmdPjs5_dJFZy5qq_ZZE_h2LSddmvQJV-Y1Jc0NRWOwQiIql2YUv4moY6_uSDDizD4hzSvho9HpeNAA" alt="Preview of cam04-zone-a-vest-alert.jpg" class="w-16 h-16 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="2523a8fc78c1b075===../../images/evidence_ai_ppe.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">cam04-zone-a-vest-alert.jpg</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">AI Detection Image</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-variant overflow-hidden">
+                  <div class="h-full bg-primary w-[72%]"></div>
+                </div>
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1.12 MB · 72% Uploading...</span>
+                  <button type="button" class="inline-flex items-center gap-1 text-error font-label text-label-sm hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                    <span data-design-text-token="label-sm">Cancel</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Description -->
+          <div class="flex flex-col gap-1.5">
+            <label for="evidence-notes" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Evidence Description (Optional)</label>
+            <textarea id="evidence-notes" rows="3" placeholder="Add context on inspection location, measurement readings, or corrective work..." class="rounded border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:border-primary focus:ring-primary"></textarea>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+            <a href="#evidence-gallery" class="px-gutter-md py-gutter-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </a>
+            <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-95 shadow-sm">
+              <span data-design-text-token="label-lg">Save Evidence</span>
+            </button>
+          </div>
+
+        </form>
+
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CQMS — Issue Details (ISS-2026-124)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8a29327c26689678===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#122B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#193150',
+        'on-primary-container': '#D4E3FF',
+        'primary-90': '#D4E3FF',
+        'primary-10': '#001C3A',
+        'secondary': '#AB3600',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCF',
+        'on-secondary-container': '#5C1900',
+        'tertiary': '#241200',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDF',
+        'on-tertiary-container': '#472A03',
+        'background': '#F4F6F9',
+        'on-background': '#0B1C30',
+        'surface': '#F4F6F9',
+        'surface-dim': '#E5EEFF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EB',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#B1C8EF',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'info': '#2151DA',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCE1FF',
+        'on-info-container': '#001551',
+        'assigned': '#7331DF',
+        'on-assigned': '#FFFFFF',
+        'assigned-container': '#EBDDFF',
+        'on-assigned-container': '#250059',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#95F8A7',
+        'on-success-container': '#00210A',
+        'warning': '#A73A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCE',
+        'on-warning-container': '#370E00',
+        'shadow': '#0B1C30',
+        'scrim': '#0B1C30',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-container">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-primary-container">
+        <div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">engineering</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-primary tracking-tight" data-design-text-token="title-lg">CQMS</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Enterprise Quality</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-gutter-md flex flex-col gap-1">
+        <a href="#dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#projects" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-lg">Projects &amp; Sites</span>
+        </a>
+        <a href="#issues" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">report_problem</span>
+            <span data-design-text-token="label-lg">Issues / Incidents</span>
+          </span>
+          <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-primary text-on-primary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">148</span>
+        </a>
+        <a href="#ncr" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_late</span>
+            <span data-design-text-token="label-lg">NCR Management</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm tabular-nums">
+            <span data-design-text-token="mono-sm">18</span>
+          </span>
+        </a>
+        <a href="#ai-ppe" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-lg">AI Vision PPE</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-lg">Reports</span>
+        </a>
+
+        <div class="my-gutter-sm border-t border-primary-container"></div>
+
+        <a href="#users" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg">User Management</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-md border-t border-primary-container flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-success-container" aria-hidden="true">verified_user</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">ISO 9001 &amp; OSHA</span>
+          <span class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Audit Mode Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-on-surface-variant">
+            <a href="#issues" class="font-body text-body-sm hover:text-primary whitespace-nowrap" data-design-text-token="body-sm">Issues &amp; Incidents</a>
+            <span class="material-symbols-outlined text-[16px] text-outline" aria-hidden="true">chevron_right</span>
+            <span class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">ISS-2026-124</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+          <button type="button" aria-label="Notifications: 4 unread alerts" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span>
+          </button>
+
+          <div class="h-6 w-px bg-outline-variant hidden sm:block"></div>
+
+          <button type="button" aria-label="User profile menu for Elena Vance" class="flex items-center gap-gutter-sm pl-1 pr-2 py-1 rounded hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">EV</span>
+            <span class="hidden md:flex flex-col items-start text-left">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Elena Vance</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">QA/QC Director</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content: Two-Column Layout -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Issue Overview Header -->
+        <section class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-mono text-mono-md text-primary px-2 py-0.5 rounded bg-primary-90/50" data-design-text-token="mono-md">ISS-2026-124</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">hourglass_top</span>
+                Pending Review
+              </span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-on-surface mt-1" data-design-text-token="headline-lg">Concrete surface cracks on Shear Wall C2</h1>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button type="button" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Assign Engineer</span>
+            </button>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">
+              <span data-design-text-token="label-lg">Escalate to NCR</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 8 Cols: Main Content -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+
+            <!-- Description & Classification -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Description &amp; Classification</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Hairline concrete surface cracks (~0.3mm width) observed along the north face of Shear Wall C2 immediately after formwork stripping. Requires structural engineer assessment to determine if plastic shrinkage or curing deficiency is present before confirming as a formal NCR.
+              </p>
+              <div class="flex flex-wrap gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Issue Type</span>
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Quality — Structural Concrete</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Severity</span>
+                  <span class="font-label text-label-lg text-secondary" data-design-text-token="label-lg">Major</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project & Site Location -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Project &amp; Site Location</h2>
+              <div class="flex flex-wrap items-center gap-gutter-xs text-body-sm">
+                <span class="px-2.5 py-1 rounded bg-surface border border-outline-variant font-label text-label-md text-on-surface" data-design-text-token="label-md">PRJ-VN-01 · Vinhomes Grand Park</span>
+                <span class="material-symbols-outlined text-[16px] text-outline" aria-hidden="true">chevron_right</span>
+                <span class="px-2.5 py-1 rounded bg-surface border border-outline-variant font-label text-label-md text-on-surface" data-design-text-token="label-md">Tower S10</span>
+                <span class="material-symbols-outlined text-[16px] text-outline" aria-hidden="true">chevron_right</span>
+                <span class="px-2.5 py-1 rounded bg-surface border border-outline-variant font-label text-label-md text-on-surface" data-design-text-token="label-md">Zone A</span>
+                <span class="material-symbols-outlined text-[16px] text-outline" aria-hidden="true">chevron_right</span>
+                <span class="px-2.5 py-1 rounded bg-surface border border-outline-variant font-label text-label-md text-on-surface" data-design-text-token="label-md">Level 12 · Concrete Pouring</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Specific note: Gridline C2–C3, North Face, 1.4m above finished slab.</p>
+            </article>
+
+            <!-- Evidence Gallery -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Evidence Gallery (2)</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <figure class="border border-outline-variant rounded-md overflow-hidden bg-surface/40">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDT7u0Z-241msknGGXf0HWYO6mQImW9UkrZz59J2lZacD4dUDdk6jjdV38vKfXfqjVhoh2xbA6jnu57NBIZEKU2Y28G1LFwTPZPm6VwZ8wWuKqxBPtCXwc82Rb6L7Hbs3Yy_-9KoptKgRCu9cNhJ9d4wcI4HFwhg7u1rPpn8mmJSjOf40vlSdCLLU9JhzIZbjwCZvBQ1XaUa-AsWMF5NPu5CzsAEgclBbQXRN4459UTnLfe4Aqn-oDQi31-_KidMLaO" alt="Close-up of hairline crack on Shear Wall C2" class="w-full h-44 object-cover" data-stitch-original-src="e3ffbc51c7f92a1f===../../images/evidence_concrete_crack.jpg">
+                  <figcaption class="p-3 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Close-up of hairline crack at 1.4m elevation (Dec 03, 2026)
+                  </figcaption>
+                </figure>
+                <figure class="border border-outline-variant rounded-md overflow-hidden bg-surface/40">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBU2jC0oodwgkF7njvB49dz1iQFHJuzVNL0A5kzFajOUbp9PyT0-L8oOMIdHvcMNMDrYL99YnyQq40IGxn8Nj-cmO4zUH88AbL1KKL2cZ9j6_uNcojbaGNU303vKP7KX1Mc8HcX9qhkBlzq2Udjm_6TMF5490d6rNa0Sf_FYqgo1Nc48ODKPpJeeVy-THB8PpH5ApAAgJWCKgI5oQaP69yWIZ7rqjXYh_HjQMyoja2o4fN8uv0XvY4irj1nwkTT6KM" alt="Adjacent concrete surface inspection photo" class="w-full h-44 object-cover" data-stitch-original-src="60d1dc4dc00c80e0===../../images/evidence_wall_plaster.jpg">
+                  <figcaption class="p-3 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Adjacent wall surface reference after formwork removal
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- Status History -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Status History</h2>
+              <ul class="flex flex-col gap-gutter-md divide-y divide-outline-variant">
+                <li class="pt-0 flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Submitted for Review</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Submitted by Tran Minh Tuan with 2 inspection photos</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">Dec 03, 14:20</span>
+                </li>
+                <li class="pt-gutter-sm flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Created as Draft</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Logged on mobile inspection app at Tower S10</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">Dec 03, 14:05</span>
+                </li>
+              </ul>
+            </article>
+
+          </div>
+
+          <!-- Right 4 Cols: Status, Assignment & Key Metadata -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Status &amp; Assignment</h2>
+              <dl class="flex flex-col gap-gutter-sm divide-y divide-outline-variant">
+                <div class="pt-0 flex items-center justify-between gap-2">
+                  <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Current Status</dt>
+                  <dd>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md" data-design-text-token="label-md">Pending Review</span>
+                  </dd>
+                </div>
+                <div class="pt-gutter-sm flex items-center justify-between gap-2">
+                  <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Assigned To</dt>
+                  <dd class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nguyen Van Minh</dd>
+                </div>
+                <div class="pt-gutter-sm flex items-center justify-between gap-2">
+                  <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Reported By</dt>
+                  <dd class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tran Minh Tuan</dd>
+                </div>
+                <div class="pt-gutter-sm flex items-center justify-between gap-2">
+                  <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Report Date</dt>
+                  <dd class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Dec 03, 2026</dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- Related NCR Information (Explicitly NOT auto-treated as confirmed NCR) -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Related NCR</h2>
+                <span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Not Escalated</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                This issue is currently under technical review and has not been confirmed as a Non-Conformance Report (NCR).
+              </p>
+            </article>
+
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="m-0 mr-auto h-full max-h-none w-72 bg-primary text-on-primary p-0 border-r border-primary-container backdrop:bg-scrim/50">
+    <header class="h-16 px-gutter-lg flex items-center justify-between border-b border-primary-container">
+      <span id="mobile-nav-title" class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">CQMS Navigation</span>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-container hover:bg-primary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-3 flex flex-col gap-1">
+      <a href="#dashboard" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">Dashboard</a>
+      <a href="#projects" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">Projects &amp; Sites</a>
+      <a href="#issues" class="px-3 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg">Issues / Incidents</a>
+      <a href="#ncr" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">NCR Management</a>
+      <a href="#ai-ppe" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">AI Vision PPE</a>
+      <a href="#reports" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">Reports</a>
+      <a href="#users" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">User Management</a>
+      <a href="#settings" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">Settings</a>
+    </nav>
+  </dialog>
+
+
+
+</body></html>

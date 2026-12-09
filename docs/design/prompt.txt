@@ -1,0 +1,1 @@
+Build a ReactJS app with Tailwind CSS, connect navigation between these screens, and add realistic sample data. You can hotlink images from the html

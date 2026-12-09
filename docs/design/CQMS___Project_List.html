@@ -1,0 +1,653 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CQMS — Projects</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8a29327c26689678===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#122B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#193150',
+        'on-primary-container': '#D4E3FF',
+        'primary-90': '#D4E3FF',
+        'primary-10': '#001C3A',
+        'secondary': '#AB3600',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCF',
+        'on-secondary-container': '#5C1900',
+        'tertiary': '#241200',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDF',
+        'on-tertiary-container': '#472A03',
+        'background': '#F4F6F9',
+        'on-background': '#0B1C30',
+        'surface': '#F4F6F9',
+        'surface-dim': '#E5EEFF',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E0E2EB',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#B1C8EF',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000B',
+        'info': '#2151DA',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCE1FF',
+        'on-info-container': '#001551',
+        'assigned': '#7331DF',
+        'on-assigned': '#FFFFFF',
+        'assigned-container': '#EBDDFF',
+        'on-assigned-container': '#250059',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#95F8A7',
+        'on-success-container': '#00210A',
+        'warning': '#A73A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCE',
+        'on-warning-container': '#370E00',
+        'shadow': '#0B1C30',
+        'scrim': '#0B1C30',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Persistent Left Sidebar (Desktop) -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-container">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-primary-container">
+        <div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">engineering</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-primary tracking-tight" data-design-text-token="title-lg">CQMS</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Enterprise Quality</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-gutter-md flex flex-col gap-1">
+        <a href="#dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#projects" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-lg">Projects &amp; Sites</span>
+        </a>
+        <a href="#issues" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">report_problem</span>
+            <span data-design-text-token="label-lg">Issues / Incidents</span>
+          </span>
+          <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-primary text-on-primary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">148</span>
+        </a>
+        <a href="#ncr" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_late</span>
+            <span data-design-text-token="label-lg">NCR Management</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm tabular-nums">
+            <span data-design-text-token="mono-sm">18</span>
+          </span>
+        </a>
+        <a href="#ai-ppe" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-lg">AI Vision PPE</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-lg">Reports</span>
+        </a>
+
+        <div class="my-gutter-sm border-t border-primary-container"></div>
+
+        <a href="#users" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg">User Management</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container/60 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-md border-t border-primary-container flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-success-container" aria-hidden="true">verified_user</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">ISO 9001 &amp; OSHA</span>
+          <span class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Audit Mode Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-on-surface-variant">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Workspace</span>
+            <span class="material-symbols-outlined text-[16px] text-outline" aria-hidden="true">chevron_right</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Projects</span>
+          </nav>
+
+          <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">apartment</span>
+            <span class="font-label text-label-md text-on-surface whitespace-nowrap" data-design-text-token="label-md">Vietnam Portfolio</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">5 Projects</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+          <div class="relative hidden sm:block w-48 lg:w-64">
+            <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search issues, NCRs, sites..." aria-label="Global search" class="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <button type="button" aria-label="Notifications: 4 unread alerts" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span>
+          </button>
+
+          <div class="h-6 w-px bg-outline-variant hidden sm:block"></div>
+
+          <button type="button" aria-label="User profile menu for Elena Vance" class="flex items-center gap-gutter-sm pl-1 pr-2 py-1 rounded hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">EV</span>
+            <span class="hidden md:flex flex-col items-start text-left">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Elena Vance</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">QA/QC Director</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant hidden md:inline-block" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Projects</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">
+              Manage construction projects
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button type="button" id="toggle-loading-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+              <span data-design-text-token="label-lg">Refresh</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="document.getElementById(&#39;create-project-modal&#39;).showModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Create Project</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <section aria-label="Project Filters" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-wrap items-end gap-gutter-md">
+          <label class="flex flex-col gap-1 flex-1 min-w-[220px]">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Search</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="project-search" type="search" placeholder="Search by project name or code..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1 w-48">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Project Status</span>
+            <select id="project-status-filter" class="rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Statuses</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Pending Review">Pending Review</option>
+              <option value="Draft">Draft</option>
+              <option value="Verified / Closed">Verified / Closed</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1 w-48">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date Range</span>
+            <select id="project-date-filter" class="rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="all">All Dates (2024–2027)</option>
+              <option value="2025">Active in 2025</option>
+              <option value="2026">Ending in 2026</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Loading Skeleton State (hidden by default) -->
+        <div id="projects-loading" class="hidden bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex-col gap-gutter-md" aria-busy="true">
+          <div class="h-5 w-48 rounded bg-surface-variant"></div>
+          <div class="h-12 w-full rounded bg-surface-variant"></div>
+          <div class="h-12 w-full rounded bg-surface-variant"></div>
+          <div class="h-12 w-full rounded bg-surface-variant"></div>
+        </div>
+
+        <!-- Project Table -->
+        <section id="projects-table-card" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Project Code</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Project Name</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Client</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Start Date</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">End Date</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Sites</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Status</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projects-tbody" class="divide-y divide-outline-variant">
+                <tr data-status="In Progress" class="hover:bg-surface-container-low/50 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">PRJ-VN-01</td>
+                  <td class="px-gutter-md py-3">
+                    <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Vinhomes Grand Park — Phase 3</div>
+                    <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Thu Duc City, Ho Chi Minh City</div>
+                  </td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Vingroup JSC</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Jan 15, 2025</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Dec 20, 2026</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">4</td>
+                  <td class="px-gutter-md py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-90 text-primary-10 font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">sync</span>
+                      In Progress
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="#project-details" class="px-2.5 py-1 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low" data-design-text-token="label-md">View</a>
+                      <button type="button" onclick="openDeleteDialog(&#39;PRJ-VN-01 — Vinhomes Grand Park&#39;)" aria-label="Archive PRJ-VN-01" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-error">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-status="In Progress" class="hover:bg-surface-container-low/50 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">PRJ-VN-02</td>
+                  <td class="px-gutter-md py-3">
+                    <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Ho Chi Minh City Metro Line 1 — Depot</div>
+                    <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Long Binh Ward, Thu Duc City</div>
+                  </td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">MAUR HCMC</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Mar 01, 2024</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Jun 30, 2026</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">3</td>
+                  <td class="px-gutter-md py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-90 text-primary-10 font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">sync</span>
+                      In Progress
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="#project-details" class="px-2.5 py-1 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low" data-design-text-token="label-md">View</a>
+                      <button type="button" onclick="openDeleteDialog(&#39;PRJ-VN-02 — HCMC Metro Line 1 Depot&#39;)" aria-label="Archive PRJ-VN-02" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-error">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-status="Pending Review" class="hover:bg-surface-container-low/50 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">PRJ-VN-03</td>
+                  <td class="px-gutter-md py-3">
+                    <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Long Thanh International Airport — Terminal T1</div>
+                    <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Long Thanh District, Dong Nai</div>
+                  </td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">ACV Vietnam</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Aug 10, 2024</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Sep 15, 2027</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">6</td>
+                  <td class="px-gutter-md py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">hourglass_top</span>
+                      Pending Review
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="#project-details" class="px-2.5 py-1 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low" data-design-text-token="label-md">View</a>
+                      <button type="button" onclick="openDeleteDialog(&#39;PRJ-VN-03 — Long Thanh Airport T1&#39;)" aria-label="Archive PRJ-VN-03" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-error">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-status="Draft" class="hover:bg-surface-container-low/50 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">PRJ-VN-04</td>
+                  <td class="px-gutter-md py-3">
+                    <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Thu Thiem 4 Bridge Substructure</div>
+                    <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">District 7 — Thu Duc City, HCMC</div>
+                  </td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">HCMC Dept. of Transport</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">May 12, 2025</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Nov 30, 2026</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">2</td>
+                  <td class="px-gutter-md py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_note</span>
+                      Draft
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="#project-details" class="px-2.5 py-1 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low" data-design-text-token="label-md">View</a>
+                      <button type="button" onclick="openDeleteDialog(&#39;PRJ-VN-04 — Thu Thiem 4 Bridge&#39;)" aria-label="Delete PRJ-VN-04" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-error">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-status="Verified / Closed" class="hover:bg-surface-container-low/50 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">PRJ-VN-05</td>
+                  <td class="px-gutter-md py-3">
+                    <div class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Becamex Binh Duong Logistics Hub</div>
+                    <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ben Cat Town, Binh Duong</div>
+                  </td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-on-surface whitespace-nowrap" data-design-text-token="body-sm">Becamex IDC</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Feb 01, 2024</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Oct 15, 2025</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">2</td>
+                  <td class="px-gutter-md py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                      Verified / Closed
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="#project-details" class="px-2.5 py-1 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low" data-design-text-token="label-md">View</a>
+                      <button type="button" onclick="openDeleteDialog(&#39;PRJ-VN-05 — Becamex Logistics Hub&#39;)" aria-label="Archive PRJ-VN-05" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-error">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="projects-empty" class="hidden p-gutter-xl text-center flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[32px] text-outline" aria-hidden="true">apartment</span>
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">No projects match your filters</h2>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-sm" data-design-text-token="body-sm">Adjust your search keyword or status filter to view authorized construction projects.</p>
+            <button type="button" id="reset-project-filters" class="mt-gutter-xs px-gutter-md py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Clear Filters</span>
+            </button>
+          </div>
+
+          <nav aria-label="Pagination" class="px-gutter-md py-3 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 1–5 of 5 projects</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" disabled class="px-2.5 py-1 rounded border border-outline-variant text-on-surface-variant bg-surface font-label text-label-md cursor-not-allowed">
+                <span data-design-text-token="label-md">Previous</span>
+              </button>
+              <button type="button" class="px-2.5 py-1 rounded bg-primary text-on-primary font-mono text-mono-sm">1</button>
+              <button type="button" disabled class="px-2.5 py-1 rounded border border-outline-variant text-on-surface-variant bg-surface font-label text-label-md cursor-not-allowed">
+                <span data-design-text-token="label-md">Next</span>
+              </button>
+            </div>
+          </nav>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Project Modal -->
+  <dialog id="create-project-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="create-project-title" class="w-full max-w-lg rounded-lg bg-surface-container-lowest border border-outline-variant p-0 shadow-xl backdrop:bg-scrim/50">
+    <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-start justify-between gap-gutter-md">
+      <div>
+        <h2 id="create-project-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Create Project</h2>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Register a new construction project in CQMS.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;create-project-modal&#39;).close()" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form method="dialog" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Project Code</span>
+          <input type="text" required placeholder="PRJ-VN-06" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1.5 sm:col-span-2">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Project Name</span>
+          <input type="text" required placeholder="e.g., Da Nang Coastal Viaduct" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Client Organization</span>
+        <input type="text" required placeholder="e.g., Sun Group Infrastructure" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Start Date</span>
+          <input type="date" value="2026-01-10" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">End Date</span>
+          <input type="date" value="2027-06-30" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+      </div>
+      <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;create-project-modal&#39;).close()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">
+          <span data-design-text-token="label-lg">Save Project</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Dialog for Destructive Action -->
+  <dialog id="delete-project-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-project-title" class="w-full max-w-md rounded-lg bg-surface-container-lowest border border-outline-variant p-0 shadow-xl backdrop:bg-scrim/50">
+    <header class="px-gutter-lg pt-gutter-lg pb-gutter-sm flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[24px] text-error" aria-hidden="true">warning</span>
+      <h2 id="delete-project-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Archive project?</h2>
+    </header>
+    <div class="px-gutter-lg pb-gutter-lg">
+      <p id="delete-project-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        This will archive the project and restrict new issue logging on its sites.
+      </p>
+    </div>
+    <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface flex items-center justify-end gap-gutter-sm">
+      <button type="button" onclick="document.getElementById(&#39;delete-project-dialog&#39;).close()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button type="button" onclick="document.getElementById(&#39;delete-project-dialog&#39;).close()" class="px-gutter-md py-gutter-sm rounded bg-error text-on-error font-label text-label-lg hover:bg-on-error-container">
+        <span data-design-text-token="label-lg">Confirm Archive</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="m-0 mr-auto h-full max-h-none w-72 bg-primary text-on-primary p-0 border-r border-primary-container backdrop:bg-scrim/50">
+    <header class="h-16 px-gutter-lg flex items-center justify-between border-b border-primary-container">
+      <span id="mobile-nav-title" class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">CQMS Navigation</span>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-primary-container hover:bg-primary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="p-3 flex flex-col gap-1">
+      <a href="#dashboard" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">Dashboard</a>
+      <a href="#projects" class="px-3 py-2.5 rounded bg-primary-container text-on-primary font-label text-label-lg">Projects &amp; Sites</a>
+      <a href="#issues" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">Issues / Incidents</a>
+      <a href="#ncr" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">NCR Management</a>
+      <a href="#ai-ppe" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">AI Vision PPE</a>
+      <a href="#reports" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">Reports</a>
+      <a href="#users" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">User Management</a>
+      <a href="#settings" class="px-3 py-2.5 rounded text-on-primary-container font-label text-label-lg">Settings</a>
+    </nav>
+  </dialog>
+
+  <script>
+    function openDeleteDialog(name) {
+      document.getElementById('delete-project-desc').textContent = 'Are you sure you want to archive "' + name + '"? Associated sites will become read-only.';
+      document.getElementById('delete-project-dialog').showModal();
+    }
+
+    (function () {
+      const searchInput = document.getElementById('project-search');
+      const statusFilter = document.getElementById('project-status-filter');
+      const tbody = document.getElementById('projects-tbody');
+      const emptyBox = document.getElementById('projects-empty');
+      const resetBtn = document.getElementById('reset-project-filters');
+      const refreshBtn = document.getElementById('toggle-loading-btn');
+      const loadingEl = document.getElementById('projects-loading');
+      const tableCard = document.getElementById('projects-table-card');
+
+      function filterProjects() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const st = statusFilter.value;
+        let count = 0;
+        Array.from(tbody.querySelectorAll('tr')).forEach(function (row) {
+          const matchesQ = !q || row.textContent.toLowerCase().includes(q);
+          const matchesSt = st === 'all' || row.getAttribute('data-status') === st;
+          if (matchesQ && matchesSt) {
+            row.classList.remove('hidden');
+            count++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+        if (count === 0) {
+          emptyBox.classList.remove('hidden');
+          emptyBox.classList.add('flex');
+        } else {
+          emptyBox.classList.add('hidden');
+          emptyBox.classList.remove('flex');
+        }
+      }
+
+      searchInput.addEventListener('input', filterProjects);
+      statusFilter.addEventListener('change', filterProjects);
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        statusFilter.value = 'all';
+        filterProjects();
+      });
+
+      refreshBtn.addEventListener('click', function () {
+        tableCard.classList.add('hidden');
+        loadingEl.classList.remove('hidden');
+        loadingEl.classList.add('flex');
+        setTimeout(function () {
+          loadingEl.classList.add('hidden');
+          loadingEl.classList.remove('flex');
+          tableCard.classList.remove('hidden');
+        }, 450);
+      });
+    })();
+  </script>
+
+
+
+</body></html>
