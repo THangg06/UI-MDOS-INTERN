@@ -788,7 +788,7 @@ export function CoreProvider({ children }: { children: React.ReactNode }) {
 
         if (decision === 'Confirm and Proceed') {
           nextStatus = assignee && assignee !== 'Unassigned' ? 'Assigned' : 'In Progress';
-          nextAssignee = assignee && assignee !== 'Unassigned' ? assignee : 'Nguyen Van Minh';
+          nextAssignee = assignee && assignee !== 'Unassigned' ? assignee : 'Nguyễn Văn Minh';
           resultText = 'Confirmed — In Remediation';
         } else if (decision === 'Request Additional Information') {
           nextStatus = 'Draft';
@@ -1003,7 +1003,7 @@ export function CoreProvider({ children }: { children: React.ReactNode }) {
       locationNote: `${alert.cameraCode} · AI Confidence ${alert.confidence.toFixed(1)}%`,
       description: `Automated AI Vision PPE detection flagged ${alert.violationType.toLowerCase()} at ${alert.cameraLocation}.`,
       reportedBy: 'AI Vision PPE',
-      assignedTo: 'Pham Quoc Huy',
+      assignedTo: 'Phạm Quốc Huy',
       status: 'Assigned',
       createdAt: todayIso(),
       evidence: [
