@@ -51,6 +51,20 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
     appendAssistantMessages([userMsg]);
     setLoading(true);
 
+    // Bản file HTML độc lập không có server backend → thông báo "không khả dụng" thay vì báo lỗi fetch.
+    if (window.location.protocol === 'file:') {
+      setLoading(false);
+      appendAssistantMessages([
+        {
+          id: `msg-a-${Date.now()}`,
+          sender: 'assistant',
+          sourceType: 'unavailable',
+          text: 'Trợ lý AI cần kết nối server backend nên không khả dụng ở bản file HTML độc lập. Các luồng ghi nhận, duyệt và đóng NCR vẫn hoạt động bình thường.',
+        },
+      ]);
+      return;
+    }
+
     try {
       const response = await fetch('/api/ai/assistant', {
         method: 'POST',
@@ -77,7 +91,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
 
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to reach CQMS Assistant.');
+        throw new Error(data.error || 'Không kết nối được Trợ lý CQMS.');
       }
 
       const matched = (data.matchedRecordCodes || [])
@@ -116,7 +130,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
 
       appendAssistantMessages([assistantMsg]);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Assistant request failed.');
+      setErrorMsg(err instanceof Error ? err.message : 'Yêu cầu tới Trợ lý AI thất bại.');
     } finally {
       setLoading(false);
     }

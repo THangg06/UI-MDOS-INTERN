@@ -232,6 +232,8 @@ const VI: Record<string, string> = {
   'of': '/',
   'in': 'trong',
   'sites': 'công trường',
+  // đăng nhập
+  'Demo accounts (any password with 8+ characters)': 'Tài khoản demo (mật khẩu bất kỳ từ 8 ký tự trở lên)',
 };
 
 // Labels shown the same in every language.

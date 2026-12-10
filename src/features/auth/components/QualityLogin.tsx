@@ -210,6 +210,27 @@ export function QualityLogin() {
               {t('Sign In')}
             </button>
           </form>
+
+          {/* Gợi ý tài khoản demo cho người dùng mới */}
+          <details className="rounded-md border border-outline-variant bg-surface px-3 py-2 text-[13px]">
+            <summary className="cursor-pointer font-semibold text-on-surface select-none">
+              {t('Demo accounts (any password with 8+ characters)')}
+            </summary>
+            <ul className="mt-2 flex flex-col gap-1 text-on-surface-variant">
+              <li>
+                Ban quản lý: <span className="font-mono text-on-surface">elena.vance@cqms.vn</span>
+              </li>
+              <li>
+                QA/QC: <span className="font-mono text-on-surface">tuan.tran@cqms.vn</span>
+              </li>
+              <li>
+                Chỉ huy trưởng: <span className="font-mono text-on-surface">minh.nguyen@cqms.vn</span>
+              </li>
+              <li>
+                Cán bộ kỹ thuật: <span className="font-mono text-on-surface">tuan.field@cqms.vn</span>
+              </li>
+            </ul>
+          </details>
         </div>
       </section>
 
