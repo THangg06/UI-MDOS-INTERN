@@ -276,21 +276,36 @@ function migrateSiteStatus(status: string): SiteStatus {
   return SITE_STATUS_MAP[status] ?? 'Under Construction';
 }
 
-function loadInitialState(): CoreState {
+// Export để kiểm thử migration (không dùng trực tiếp trong UI).
+export function loadInitialState(): CoreState {
   const base = buildInitialCoreState();
   try {
+    const fromLegacy = !localStorage.getItem(STORAGE_KEY) && !!localStorage.getItem(LEGACY_QUALITY_KEY);
     const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_QUALITY_KEY);
     if (!raw) return base;
     const parsed = JSON.parse(raw) as Partial<CoreState>;
     if (!parsed || !Array.isArray(parsed.projects) || !Array.isArray(parsed.issues)) return base;
-    const users = (parsed.users ?? base.users).map(migrateRole);
-    const missing = base.users.filter((u) => !users.some((x) => x.email === u.email));
-    // Công trường lưu từ phiên bản cũ chưa có danh sách thành viên → điền từ dữ liệu mẫu.
+    // Nâng cấp từ key cũ (trước khi gộp store): danh sách user và phân công thành viên
+    // trong dữ liệu cũ thiếu/lệch so với seed → lấy nguyên phiên bản seed mới,
+    // chỉ giữ lại user do người dùng tự tạo (email không có trong seed).
+    const users = fromLegacy
+      ? [
+          ...base.users,
+          ...(parsed.users ?? [])
+            .filter((u) => !base.users.some((b) => b.email === u.email))
+            .map(migrateRole),
+        ]
+      : (parsed.users ?? base.users).map(migrateRole);
+    const missing = fromLegacy
+      ? []
+      : base.users.filter((u) => !users.some((x) => x.email === u.email));
+    // Công trường mẫu: dữ liệu cũ lưu thiếu members → lấy nguyên từ seed khi nâng cấp;
+    // dữ liệu mới (đã gộp store) giữ nguyên để tôn trọng phân công Ban quản lý đã chỉnh.
     const sites = (parsed.sites ?? base.sites).map((s) => {
       const seeded = base.sites.find((b) => b.id === s.id);
       return {
         ...s,
-        members: s.members ?? seeded?.members ?? [],
+        members: fromLegacy && seeded ? seeded.members : s.members ?? seeded?.members ?? [],
         status: migrateSiteStatus(s.status),
       };
     });
