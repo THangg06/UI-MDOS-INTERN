@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPinPlus, X } from 'lucide-react';
+import { MapPinPlus, Trash2, X } from 'lucide-react';
 import { QualityLayout } from '@/components/layout/QualityLayout';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { useQuality } from '@/features/quality/state/QualityContext';
@@ -115,9 +115,6 @@ export function QualitySiteManagement() {
                 <th scope="col" className="px-4 py-3 text-xs font-semibold text-on-surface-variant whitespace-nowrap">
                   {t("Actions")}
                 </th>
-                <th scope="col" className="px-4 py-3 text-xs font-semibold text-on-surface-variant whitespace-nowrap">
-                  {t("Actions")}
-                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant">
@@ -156,15 +153,17 @@ export function QualitySiteManagement() {
                       {site.status === 'Pending Start' ? (
                         <button
                           type="button"
+                          aria-label={`${t('Delete site')} ${site.code}`}
+                          title={`${t('Delete site')} ${site.code}`}
                           onClick={(e) => {
                             e.stopPropagation();
                             if (window.confirm(`${t('Delete site')} ${site.code}?`)) {
                               deleteSite(site.id);
                             }
                           }}
-                          className="px-2.5 py-1 rounded border border-error/40 text-error text-xs font-semibold hover:bg-error-container/30 transition-colors"
+                          className="p-1.5 rounded border border-error/40 text-error hover:bg-error-container/30 transition-colors"
                         >
-                          {t("Delete")}
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
                       ) : (
                         <span className="text-[13px] text-on-surface-variant">—</span>
