@@ -21,12 +21,17 @@ export type AccountStatus = 'Active' | 'Inactive' | 'Suspended';
 export type { Severity } from './shared';
 import type { Severity } from './shared';
 
+// Gộp danh mục lỗi dùng chung với workspace Quality — một nguồn danh mục duy nhất.
 export type IssueCategory =
   | 'Structural Concrete'
   | 'Wall & Plaster'
   | 'Safety / PPE'
   | 'MEP Installation'
-  | 'Structural Steel';
+  | 'Structural Steel'
+  | 'Fall Protection & Safety'
+  | 'MEP & Electrical'
+  | 'PPE & Site Access'
+  | 'Waterproofing & Civil';
 
 export type RecordStatus =
   | 'Pending Review'

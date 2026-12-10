@@ -136,6 +136,7 @@ export function OperationsTaskWorkspace() {
       description: reportDescription,
       attachedImageUrl: EVIDENCE_IMAGES.wallPlaster,
     });
+    if (!created) return;
     setFeedback({
       type: 'success',
       message: `Created ${created.code}: "${created.title}".`,

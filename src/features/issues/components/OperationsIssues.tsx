@@ -10,7 +10,7 @@ export function OperationsIssues() {
     route,
     navigate,
     records,
-    projects,
+    scopedProjects,
     issueDraft,
     setIssueDraft,
     createRecord,
@@ -35,12 +35,13 @@ export function OperationsIssues() {
   }, [records, search, statusFilter]);
 
   const selectedProject =
-    projects.find((p) => p.id === issueDraft.projectId) || projects[0];
+    scopedProjects.find((p) => p.id === issueDraft.projectId) || scopedProjects[0];
 
   const handleSaveIssue = (e: React.FormEvent) => {
     e.preventDefault();
     if (!issueDraft.title.trim()) return;
     const saved = createRecord(issueDraft, 'ISSUE');
+    if (!saved) return;
     setCreatedBanner(`Created ${saved.code}: "${saved.title}".`);
     navigate('issues');
   };
@@ -85,7 +86,7 @@ export function OperationsIssues() {
                 id="issue-project"
                 value={issueDraft.projectId}
                 onChange={(e) => {
-                  const proj = projects.find((p) => p.id === e.target.value) || projects[0];
+                  const proj = scopedProjects.find((p) => p.id === e.target.value) || scopedProjects[0];
                   setIssueDraft((prev) => ({
                     ...prev,
                     projectId: proj.id,
@@ -94,7 +95,7 @@ export function OperationsIssues() {
                 }}
                 className="rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-[14px] text-on-surface"
               >
-                {projects.map((p) => (
+                {scopedProjects.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.code} · {p.name}
                   </option>
@@ -117,7 +118,7 @@ export function OperationsIssues() {
                 }
                 className="rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-[14px] text-on-surface"
               >
-                {selectedProject.sites.map((s) => (
+                {selectedProject?.sites.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.code} · {s.name}
                   </option>

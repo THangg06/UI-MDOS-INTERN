@@ -14,7 +14,10 @@ export function OperationsUserForm() {
   const [role, setRole] = useState<UserRole>(existingUser?.role || 'QA/QC Engineer');
   const [status, setStatus] = useState<AccountStatus>(existingUser?.status || 'Active');
   const [scopes, setScopes] = useState<ProjectScope[]>(
-    existingUser?.scopes || [{ projectId: 'prj-1', siteIds: ['site-1'] }]
+    existingUser?.scopes ||
+      (projects[0]?.sites[0]
+        ? [{ projectId: projects[0].id, siteIds: [projects[0].sites[0].id] }]
+        : [])
   );
 
   const isProjectSelected = (projectId: string) =>
