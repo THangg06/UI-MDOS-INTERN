@@ -8,7 +8,7 @@ import { Site, SiteStatus } from '@/types/quality';
 import { useLanguage } from '@/features/quality/i18n';
 export function QualitySiteManagement() {
   const { t } = useLanguage();
-  const { state, route, navigate, createSite, updateSite, deleteSite } = useQuality();
+  const { state, route, navigate, createSite, updateSite, deleteSite, showToast } = useQuality();
   // Chỉ Ban quản lý vào được màn này và có quyền tạo/sửa công trường.
   const readOnly = false;
 
@@ -149,25 +149,36 @@ export function QualitySiteManagement() {
                       <StatusBadge status={site.status} />
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      {/* Chỉ cho xóa công trường ở trạng thái Chờ khởi công */}
-                      {site.status === 'Pending Start' ? (
-                        <button
-                          type="button"
-                          aria-label={`${t('Delete site')} ${site.code}`}
-                          title={`${t('Delete site')} ${site.code}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (window.confirm(`${t('Delete site')} ${site.code}?`)) {
-                              deleteSite(site.id);
-                            }
-                          }}
-                          className="p-1.5 rounded border border-error/40 text-error hover:bg-error-container/30 transition-colors"
-                        >
-                          <Trash2 className="w-4 h-4" aria-hidden="true" />
-                        </button>
-                      ) : (
-                        <span className="text-[13px] text-on-surface-variant">—</span>
-                      )}
+                      {(() => {
+                        // Icon hiện ở mọi dòng; chỉ xóa được khi Chờ khởi công,
+                        // bấm vào dòng khác sẽ hiện thông báo lý do.
+                        const canDelete = site.status === 'Pending Start';
+                        const label = `${t('Delete site')} ${site.code}`;
+                        return (
+                          <button
+                            type="button"
+                            aria-label={label}
+                            title={canDelete ? label : t('Only sites pending start can be deleted')}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (!canDelete) {
+                                showToast(t('Only sites pending start can be deleted'), 'warning');
+                                return;
+                              }
+                              if (window.confirm(`${t('Delete site')} ${site.code}?`)) {
+                                deleteSite(site.id);
+                              }
+                            }}
+                            className={`p-1.5 rounded border transition-colors ${
+                              canDelete
+                                ? 'border-error/40 text-error hover:bg-error-container/30'
+                                : 'border-outline-variant text-on-surface-variant/50 hover:bg-surface-container-low'
+                            }`}
+                          >
+                            <Trash2 className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                        );
+                      })()}
                     </td>
                   </tr>
                 );

@@ -450,9 +450,10 @@ export function CoreProvider({ children }: { children: React.ReactNode }) {
     if (currentUser.role !== 'Director') return denied() as never;
     const site = state.sites.find((s) => s.id === id);
     if (!site) return denied() as never;
+    // Sai trạng thái: báo đúng lý do, không phải lỗi vai trò.
     if (site.status !== 'Pending Start') {
       showToast('Only sites pending start can be deleted', 'warning');
-      return denied() as never;
+      return;
     }
     setState((prev) => ({
       ...prev,
