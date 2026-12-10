@@ -171,6 +171,33 @@
 @layer base {
   body { background-color: var(--color-surface); color: var(--color-on-surface); font-family: var(--font-body); }
   button:not(:disabled), a[href] { cursor: pointer; }
+
+  /* Khoảng cách trước/sau của nội dung trong ô input/select luôn bằng nhau (12px mỗi bên).
+     - select: bỏ mũi tên native (chỉ cách viền ~4px) và thay bằng mũi tên đặt đúng 12px từ viền phải,
+               khớp với padding-left của chữ.
+     - date/datetime-local: nút lịch đặt sát mép padding phải (margin 0) để khoảng cách phải = trái. */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2344474E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+
+  input[type='date'],
+  input[type='datetime-local'],
+  input[type='time'] {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='datetime-local']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator {
+    margin-right: 0;
+    margin-left: 0;
+  }
 }
 
 .tabular-nums { font-variant-numeric: tabular-nums; }

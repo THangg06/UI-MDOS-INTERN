@@ -3,70 +3,83 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { canViewScreen } from '@/features/quality/roleUi';
+import { defaultScreenFor } from '@/features/quality/roleUi';
 import { QualityProvider, useQuality } from '@/features/quality/state/QualityContext';
-import { QualityAiVisionPpe } from '@/features/ppe/components/QualityAiVisionPpe';
+import { PlaceholderScreen } from '@/components/ui/PlaceholderScreen';
+import { QualityMyAccount } from '@/features/account/components/QualityMyAccount';
+import { QualityChecklistManagement } from '@/features/checklists/components/QualityChecklistManagement';
 import { QualityCreateIssue } from '@/features/issues/components/QualityCreateIssue';
-import { QualityDashboard } from '@/features/dashboard/components/QualityDashboard';
-import { RoleWorkspace } from '@/features/dashboard/components/RoleWorkspace';
 import { QualityIssueDetails } from '@/features/issues/components/QualityIssueDetails';
 import { QualityIssuesList } from '@/features/issues/components/QualityIssuesList';
 import { QualityLogin } from '@/features/auth/components/QualityLogin';
 import { QualityNcrDetail } from '@/features/ncr/components/QualityNcrDetail';
 import { QualityNcrManagement } from '@/features/ncr/components/QualityNcrManagement';
-import { QualityProjectDetails } from '@/features/projects/components/QualityProjectDetails';
-import { QualityProjectList } from '@/features/projects/components/QualityProjectList';
-import { QualityReports } from '@/features/reports/components/QualityReports';
 import { QualityReviewNcr } from '@/features/ncr/components/QualityReviewNcr';
-import { QualitySettings } from '@/features/settings/components/QualitySettings';
 import { QualitySiteDetails } from '@/features/sites/components/QualitySiteDetails';
 import { QualitySiteManagement } from '@/features/sites/components/QualitySiteManagement';
-import { QualityUserManagement } from '@/features/users/components/QualityUserManagement';
 
 function QualityRouter() {
-  const { state, route, currentUser } = useQuality();
+  const { state, route } = useQuality();
 
   if (!state.isAuthenticated || route.screen === 'login') {
     return <QualityLogin />;
   }
 
-  if (!canViewScreen(currentUser.role, route.screen)) return <RoleWorkspace />;
-
   switch (route.screen) {
-    case 'dashboard':
-      return <RoleWorkspace />;
-    case 'work-queue':
-      return <RoleWorkspace queue />;
-    case 'projects':
-      return <QualityProjectList />;
-    case 'project-details':
-      return <QualityProjectDetails />;
+    // Ban quản lý
+    case 'overview':
+      return <PlaceholderScreen activeNav="overview" title="Overview" />;
+    case 'users-admin':
+      return <PlaceholderScreen activeNav="users-admin" title="User Management" />;
+    case 'ncr-admin':
+      return <PlaceholderScreen activeNav="ncr-admin" title="NCR Management" />;
     case 'sites':
       return <QualitySiteManagement />;
     case 'site-details':
       return <QualitySiteDetails />;
-    case 'issues':
-      return <QualityIssuesList />;
-    case 'create-issue':
-      return <QualityCreateIssue />;
-    case 'issue-details':
-      return <QualityIssueDetails />;
+    // QA/QC — một màn danh sách NCR duy nhất, hiển thị theo công trường đang chọn.
     case 'ncr':
       return <QualityNcrManagement />;
-    case 'ncr-detail':
-      return <QualityNcrDetail />;
+    case 'checklists':
+      return <QualityChecklistManagement />;
     case 'review-ncr':
       return <QualityReviewNcr />;
-    case 'ai-ppe':
-      return <QualityAiVisionPpe />;
-    case 'reports':
-      return <QualityReports />;
-    case 'users':
-      return <QualityUserManagement />;
-    case 'settings':
-      return <QualitySettings />;
+    case 'issues':
+      return <QualityIssuesList />;
+    case 'issue-details':
+      return <QualityIssueDetails />;
+    case 'ncr-detail':
+      return <QualityNcrDetail />;
+    // Chỉ huy trưởng
+    case 'ncr-site':
+      return <PlaceholderScreen activeNav="ncr-site" title="NCR Management" />;
+    // Cán bộ kỹ thuật
+    case 'create-issue':
+      return <QualityCreateIssue />;
+    case 'ppe-check':
+      return <PlaceholderScreen activeNav="ppe-check" title="PPE Check" />;
+    case 'my-records':
+      return <QualityIssuesList activeNav="my-records" />;
+    case 'my-tasks':
+      return <PlaceholderScreen activeNav="my-tasks" title="My Tasks" />;
+    // Chung
+    case 'account':
+      return <QualityMyAccount />;
     default:
-      return <QualityDashboard />;
+      return <RoleDefaultScreen />;
+  }
+}
+
+function RoleDefaultScreen() {
+  const { currentUser } = useQuality();
+  const home = defaultScreenFor(currentUser.role);
+  switch (home) {
+    case 'ncr':
+      return <QualityNcrManagement />;
+    case 'create-issue':
+      return <QualityCreateIssue />;
+    default:
+      return <PlaceholderScreen activeNav={home} title="Overview" />;
   }
 }
 

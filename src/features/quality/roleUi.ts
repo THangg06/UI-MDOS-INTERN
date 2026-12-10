@@ -5,37 +5,32 @@ type Role = UserAccount['role'];
 // ponytail: frontend demo policy only; production authorization belongs in API handlers.
 export const ROLE_UI = {
   'Director': {
-    title: 'Portfolio Overview',
-    description: 'Oversee construction quality, audit readiness and cross-project performance.',
-    menu: ['dashboard', 'work-queue', 'projects', 'issues', 'ncr', 'ai-ppe', 'reports'],
-    issueLabel: 'Issues / Incidents', ncrLabel: 'NCR Management',
-    steps: ['Review portfolio risks', 'Follow overdue and critical NCRs', 'Read reports; no edit rights'],
-  },
-  'Site Manager': {
-    title: 'Site Coordination',
-    description: 'Coordinate field teams, assign corrective work and track site handovers.',
-    menu: ['dashboard', 'work-queue', 'projects', 'issues', 'ncr', 'reports'],
-    issueLabel: 'Site Issues', ncrLabel: 'Corrective Actions',
-    steps: ['Triage site issues', 'Assign corrective work', 'Track completion evidence'],
+    title: 'Ban quản lý',
+    description: 'Tổng quan chất lượng và sẵn sàng audit trên toàn bộ các công trường.',
+    menu: ['overview', 'sites', 'users-admin', 'ncr-admin'] as ScreenName[],
+    // 'overview', 'users-admin', 'ncr-admin' are [GIỮ CHỖ] placeholder screens.
   },
   'QA/QC Engineer': {
-    title: 'Quality Inspection Desk',
-    description: 'Record quality defects, review non-conformances and verify repair evidence.',
-    menu: ['dashboard', 'work-queue', 'projects', 'issues', 'ncr', 'ai-ppe', 'reports'],
-    issueLabel: 'Inspection Findings', ncrLabel: 'Review & Verification',
-    steps: ['Record inspection findings', 'Review NCR validity', 'Verify corrective evidence'],
+    title: 'Kỹ sư QA/QC',
+    description: 'Đối chiếu ghi nhận lỗi, quản lý NCR và bộ checklist.',
+    menu: ['ncr', 'checklists'] as ScreenName[],
+  },
+  'Site Manager': {
+    title: 'Chỉ huy trưởng',
+    description: 'Tổng quan công trường và theo dõi NCR của chỉ huy.',
+    menu: ['overview', 'ncr-site'] as ScreenName[],
+    // 'overview' and 'ncr-site' are [GIỮ CHỖ] placeholder screens.
   },
   'Technical Officer': {
-    title: 'My Field Tasks',
-    description: 'Log findings from the field, complete assigned repairs and submit evidence.',
-    menu: ['dashboard', 'work-queue', 'issues', 'ncr'],
-    issueLabel: 'My Findings', ncrLabel: 'Assigned Repairs',
-    steps: ['Record finding with photos', 'Complete assigned repair', 'Submit root cause and evidence'],
+    title: 'Cán bộ kỹ thuật',
+    description: 'Ghi nhận lỗi tại hiện trường và theo dõi việc cần khắc phục.',
+    menu: ['create-issue', 'ppe-check', 'my-records', 'my-tasks'] as ScreenName[],
+    // 'ppe-check' and 'my-tasks' are [GIỮ CHỖ] placeholder screens.
   },
-} satisfies Record<Role, {
-  title: string; description: string; menu: ScreenName[];
-  issueLabel: string; ncrLabel: string; steps: string[];
-}>;
+} satisfies Record<Role, { title: string; description: string; menu: ScreenName[] }>;
+
+// Menu con "Ghi nhận lỗi" của Cán bộ kỹ thuật (parent không phải màn hình thật).
+export const RECORD_MENU_CHILDREN: ScreenName[] = ['create-issue', 'ppe-check', 'my-records'];
 
 // Four business levels: Technical Officer (field), QA/QC Engineer (review/NCR/close),
 // Site Manager (assign/follow-up), Director = management (Ban quản lý) (read-only overview).
@@ -70,13 +65,30 @@ export function canVerifyNcr(role: Role, status: Ncr['status']): boolean {
 
 export function canViewScreen(role: Role, screen: ScreenName): boolean {
   if (screen === 'login') return true;
-  const parent: Partial<Record<ScreenName, ScreenName>> = {
-    'project-details': 'projects', sites: 'projects', 'site-details': 'projects',
-    'issue-details': 'issues', 'ncr-detail': 'ncr',
-  };
+  // Mọi vai trò đều xem được thông tin tài khoản của chính mình.
+  if (screen === 'account') return true;
+  const menu = ROLE_UI[role].menu as readonly ScreenName[];
   if (screen === 'review-ncr') return canReviewNcr(role);
-  if (screen === 'create-issue') return canRecordFinding(role);
-  return (ROLE_UI[role].menu as readonly ScreenName[]).includes(parent[screen] ?? screen);
+  if (screen === 'issue-details') {
+    return menu.includes('issues') || menu.includes('my-records') || menu.includes('ncr');
+  }
+  if (screen === 'ncr-detail') return menu.includes('ncr') || menu.includes('ncr-site');
+  // Other detail screens attach to the menu item that opens them.
+  if (screen === 'site-details') return menu.includes('sites');
+  return menu.includes(screen);
+}
+
+// Trang mặc định sau khi đăng nhập theo vai trò.
+export function defaultScreenFor(role: Role): ScreenName {
+  switch (role) {
+    case 'Director':
+    case 'Site Manager':
+      return 'overview';
+    case 'QA/QC Engineer':
+      return 'ncr';
+    case 'Technical Officer':
+      return 'create-issue';
+  }
 }
 
 export function scopeWorkspace<T extends {
@@ -85,46 +97,64 @@ export function scopeWorkspace<T extends {
   notifications: NotificationItem[];
 }>(state: T, user: UserAccount): T {
   if (user.role === 'Director') return state;
-  const projectCode = user.assignedProject.match(/PRJ-[A-Z]+-\d+/)?.[0];
-  const projects = state.projects.filter((p) => p.code === projectCode);
-  const projectIds = new Set(projects.map((p) => p.id));
-  const sites = state.sites.filter((s) => projectIds.has(s.projectId));
-  const inProject = (item: { projectId: string }) => projectIds.has(item.projectId);
-  const issues = state.issues.filter((i) => inProject(i) && (
-    user.role === 'Technical Officer' ? i.assignedTo === user.name || i.reportedBy === user.name : true
+  // Ưu tiên phân công theo công trường: Ban quản lý gán qua tab Thành viên ở chi tiết công trường
+  // (sites.members, khớp userId). Người kiêm nhiệm nhiều công trường thấy đủ các site được gán.
+  const memberSiteIds = new Set(
+    state.sites
+      .filter((s) => (s.members ?? []).some((m) => m.userId === user.id))
+      .map((s) => s.id)
+  );
+  let scopedSites: Site[];
+  let itemInScope: (item: { projectId: string; siteId: string }) => boolean;
+  if (memberSiteIds.size > 0) {
+    scopedSites = state.sites.filter((s) => memberSiteIds.has(s.id));
+    itemInScope = (item) => memberSiteIds.has(item.siteId);
+  } else {
+    // Chưa được gán công trường cụ thể → theo dự án liệt kê trong assignedProject
+    // (chuỗi có thể liệt kê nhiều dự án, người dùng kiêm nhiệm nhiều công trường).
+    const projectCodes = [...user.assignedProject.matchAll(/PRJ-[A-Z]+-\d+/g)].map((m) => m[0]);
+    const projectIds = new Set(state.projects.filter((p) => projectCodes.includes(p.code)).map((p) => p.id));
+    scopedSites = state.sites.filter((s) => projectIds.has(s.projectId));
+    itemInScope = (item) => projectIds.has(item.projectId);
+  }
+  const projectIds = new Set(scopedSites.map((s) => s.projectId));
+  const projects = state.projects.filter((p) => projectIds.has(p.id));
+  // Ghép người xử lý/người báo theo userId (ưu tiên); fallback theo tên cho dữ liệu cũ.
+  const mine = (item: { assignedToId?: string; assignedTo: string }) =>
+    item.assignedToId === user.id || item.assignedTo === user.name;
+  const reportedByMe = (item: { reportedById?: string; reportedBy: string }) =>
+    item.reportedById === user.id || item.reportedBy === user.name;
+  const issues = state.issues.filter((i) => itemInScope(i) && (
+    user.role === 'Technical Officer' ? mine(i) || reportedByMe(i) : true
   ));
-  const ncrs = state.ncrs.filter((n) => inProject(n) && (user.role === 'Technical Officer' ? n.assignedTo === user.name : true));
-  const ppeEvents = state.ppeEvents.filter(inProject);
+  const ncrs = state.ncrs.filter((n) => itemInScope(n) && (user.role === 'Technical Officer' ? mine(n) : true));
+  const ppeEvents = state.ppeEvents.filter(itemInScope);
   const issueIds = new Set(issues.map((i) => i.id));
   const ncrIds = new Set(ncrs.map((n) => n.id));
-  const siteIds = new Set(sites.map((s) => s.id));
+  const siteIds = new Set(scopedSites.map((s) => s.id));
   const scopedNotifications = state.notifications.filter((notification) => {
     const target = notification.targetScreen;
     if (target.screen === 'issue-details') return !!target.issueId && issueIds.has(target.issueId);
     if (target.screen === 'ncr-detail' || target.screen === 'review-ncr') {
       return !!target.ncrId && ncrIds.has(target.ncrId);
     }
-    if (target.screen === 'project-details') return !!target.projectId && projectIds.has(target.projectId);
     if (target.screen === 'site-details') return !!target.siteId && siteIds.has(target.siteId);
-    if (target.screen === 'ai-ppe') {
-      const text = `${notification.title} ${notification.detail}`.toLowerCase();
-      return ppeEvents.some((event) =>
-        [event.cameraCode, event.cameraLocation, event.violationType]
-          .filter(Boolean)
-          .some((value) => text.includes(value!.toLowerCase()))
-      );
-    }
     return false;
   });
   return {
     ...state,
     projects,
-    sites,
+    sites: scopedSites,
     issues,
     ncrs,
     ppeEvents,
     notifications: scopedNotifications,
   };
+}
+
+// Ghép tên người xử lý về userId khi ghi nhận/giao việc; không khớp trả undefined (dữ liệu cũ).
+export function resolveUserIdByName(users: UserAccount[], name: string): string | undefined {
+  return users.find((u) => u.name === name)?.id;
 }
 
 // Maps roles saved in old localStorage to the four current roles.

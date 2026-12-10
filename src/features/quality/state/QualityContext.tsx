@@ -7,13 +7,15 @@ import {
   canReviewNcrRecord,
   canSubmitNcrResolution,
   canVerifyNcr,
-  canViewScreen,
+  defaultScreenFor,
   isReadOnlyRole,
   migrateRole,
+  resolveUserIdByName,
   scopeWorkspace,
 } from '@/features/quality/roleUi';
 import {
   INITIAL_ISSUES,
+  CHECKLIST_TEMPLATES,
   INITIAL_NCRS,
   INITIAL_NOTIFICATIONS,
   INITIAL_PPE_EVENTS,
@@ -23,6 +25,7 @@ import {
   INITIAL_USERS,
 } from '@/features/quality/data/seedData';
 import {
+  ChecklistTemplate,
   Issue,
   Ncr,
   NotificationItem,
@@ -30,6 +33,7 @@ import {
   Project,
   ScreenRoute,
   Site,
+  SiteStatus,
   UserAccount,
   WorkflowStatus,
   WorkspaceSettings,
@@ -45,6 +49,7 @@ interface CqmsPersistedState {
   ppeEvents: PpeDetectionEvent[];
   users: UserAccount[];
   notifications: NotificationItem[];
+  checklists: ChecklistTemplate[];
   settings: WorkspaceSettings;
 }
 
@@ -58,6 +63,9 @@ interface CqmsContextValue {
   state: CqmsPersistedState;
   currentUser: UserAccount;
   route: ScreenRoute;
+  // Công trường (dự án) đang chọn; null = "Tất cả công trường" (chỉ QA/QC).
+  selectedProjectId: string | null;
+  selectProject: (projectId: string | null) => void;
   toast: ToastMessage | null;
   dismissToast: () => void;
   showToast: (text: string, tone?: 'success' | 'info' | 'warning') => void;
@@ -69,7 +77,14 @@ interface CqmsContextValue {
   archiveProject: (id: string) => void;
   createSite: (input: Omit<Site, 'id' | 'areas'>) => Site;
   updateSite: (id: string, patch: Partial<Site>) => void;
+  // Ban quản lý phân công thành viên vào công trường (thêm/xóa).
+  addSiteMember: (siteId: string, member: { userId: string; name: string; role: UserAccount['role']; assignedDate: string }) => void;
+  removeSiteMember: (siteId: string, memberId: string) => void;
   createIssue: (input: Omit<Issue, 'id' | 'code' | 'history' | 'createdDisplay'>) => Issue;
+  // Quản lý bộ checklist (CRUD).
+  createChecklist: (input: Omit<ChecklistTemplate, 'id'>) => ChecklistTemplate;
+  updateChecklist: (id: string, patch: Partial<ChecklistTemplate>) => void;
+  deleteChecklist: (id: string) => void;
   assignIssue: (issueId: string, assignee: string) => void;
   escalateIssueToNcr: (issueId: string, dueDate: string, assignedTo: string) => Ncr | null;
   createNcr: (input: {
@@ -82,6 +97,9 @@ interface CqmsContextValue {
     description: string;
     assignedTo: string;
     dueDate: string;
+    evidenceBefore?: Issue['evidence'];
+    checklistId?: string;
+    failedItemIds?: string[];
   }) => Ncr;
   reviewNcrDecision: (
     ncrId: string,
@@ -120,6 +138,7 @@ function buildInitialPersistedState(): CqmsPersistedState {
     ppeEvents: INITIAL_PPE_EVENTS,
     users: INITIAL_USERS,
     notifications: INITIAL_NOTIFICATIONS,
+    checklists: CHECKLIST_TEMPLATES,
     settings: INITIAL_SETTINGS,
   };
 }
@@ -150,6 +169,22 @@ function nowTimestamp(): string {
 
 const QualityContext = createContext<CqmsContextValue | null>(null);
 
+// Trạng thái công trường chỉ còn 3 loại đã chốt — chuyển trạng thái cũ trong localStorage sang.
+const SITE_STATUS_MAP: Record<string, SiteStatus> = {
+  Draft: 'Pending Start',
+  'Pending Review': 'Pending Start',
+  'In Progress': 'Under Construction',
+  Assigned: 'Under Construction',
+  Reopened: 'Under Construction',
+  Resolved: 'Handed Over',
+  'Verified / Closed': 'Handed Over',
+  'Rejected / False Positive': 'Handed Over',
+};
+
+function migrateSiteStatus(status: string): SiteStatus {
+  return SITE_STATUS_MAP[status] ?? 'Under Construction';
+}
+
 export function QualityProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<CqmsPersistedState>(() => {
     try {
@@ -160,7 +195,30 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
           const base = buildInitialPersistedState();
           const users = (parsed.users ?? base.users).map(migrateRole);
           const missing = base.users.filter((u) => !users.some((x) => x.email === u.email));
-          return { ...base, ...parsed, users: [...users, ...missing] };
+          // Công trường lưu từ phiên bản cũ chưa có danh sách thành viên → điền từ dữ liệu mẫu.
+          const sites = (parsed.sites ?? base.sites).map((s) => {
+            const seeded = base.sites.find((b) => b.id === s.id);
+            return {
+              ...s,
+              members: s.members ?? seeded?.members ?? [],
+              status: migrateSiteStatus(s.status),
+            };
+          });
+          // NCR mẫu tạo trước khi có liên kết checklist → lấy nguyên phiên bản mới từ seed
+          // (cập nhật tiêu đề/mô tả/checklistId); NCR người dùng tự tạo giữ nguyên.
+          const ncrs = (parsed.ncrs ?? base.ncrs).map((n) => {
+            const seeded = base.ncrs.find((b) => b.id === n.id);
+            return n.checklistId || !seeded ? n : { ...seeded };
+          });
+          return {
+            ...base,
+            ...parsed,
+            users: [...users, ...missing],
+            sites,
+            ncrs,
+            // Bộ checklist lưu từ phiên bản cũ chưa có → điền từ dữ liệu mẫu.
+            checklists: parsed.checklists ?? base.checklists,
+          };
         }
       }
     } catch {
@@ -171,10 +229,15 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
 
   const [route, setRoute] = useState<ScreenRoute>(() => {
     if (!state.isAuthenticated) return { screen: 'login' };
-    return { screen: 'dashboard' };
+    const restored = state.users.find((u) => u.email === state.currentUserEmail);
+    return { screen: defaultScreenFor(restored?.role ?? 'Director') };
   });
 
   const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  // Công trường đang chọn: giữ khi chuyển màn. QA/QC mặc định "Tất cả";
+  // Chỉ huy trưởng / Cán bộ kỹ thuật mặc định công trường đầu tiên được phân công.
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -201,11 +264,15 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
     state.users[0];
   const userScope = scopeWorkspace(state, currentUser);
 
-  const navigate = (next: ScreenRoute) => {
-    if (!canViewScreen(currentUser.role, next.screen)) {
-      showToast('Your role cannot open this screen', 'warning');
-      return;
+  // Mọi vai trò (trừ Ban quản lý xem tất cả) luôn có 1 công trường đang chọn.
+  useEffect(() => {
+    if (currentUser.role !== 'Director' && selectedProjectId === null && userScope.projects.length > 0) {
+      setSelectedProjectId(userScope.projects[0].id);
     }
+  }, [currentUser.role, selectedProjectId, userScope.projects]);
+
+  const navigate = (next: ScreenRoute) => {
+    // Prototype: tạm gỡ chặn phân quyền điều hướng — mọi màn đều mở được khi đã đăng nhập.
     setRoute(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -216,7 +283,17 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
       return false;
     }
     setState((prev) => ({ ...prev, isAuthenticated: true, currentUserEmail: matched.email }));
-    setRoute({ screen: 'dashboard' });
+    setRoute({ screen: defaultScreenFor(matched.role) });
+    // Luôn chọn 1 công trường sau khi đăng nhập (mặc định: đầu tiên trong danh sách được phân công).
+    // Ưu tiên công trường user được gán qua tab Thành viên; fallback theo assignedProject.
+    const memberSite = state.sites.find((s) => (s.members ?? []).some((m) => m.userId === matched.id));
+    const assignedCode = matched.assignedProject.match(/PRJ-[A-Z]+-\d+/)?.[0];
+    const firstAssigned =
+      (memberSite && state.projects.find((p) => p.id === memberSite.projectId)?.id) ??
+      state.projects.find((p) => p.code === assignedCode)?.id ??
+      state.projects[0]?.id ??
+      null;
+    setSelectedProjectId(firstAssigned);
     showToast(`Signed in as ${matched.name}`, 'info');
     return true;
   };
@@ -252,11 +329,13 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
     showToast('Project archived', 'warning');
   };
 
+  // Quản lý công trường là việc riêng của Ban quản lý (role duy nhất có menu 'sites').
   const createSite = (input: Omit<Site, 'id' | 'areas'>): Site => {
-    if (isReadOnlyRole(currentUser.role)) return denied() as never;
+    if (currentUser.role !== 'Director') return denied() as never;
     const created: Site = {
       ...input,
       id: `site-${Date.now()}`,
+      members: [],
       areas: [
         {
           id: `area-${Date.now()}`,
@@ -280,7 +359,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateSite = (id: string, patch: Partial<Site>) => {
-    if (isReadOnlyRole(currentUser.role)) return denied() as never;
+    if (currentUser.role !== 'Director') return denied() as never;
     setState((prev) => ({
       ...prev,
       sites: prev.sites.map((s) => (s.id === id ? { ...s, ...patch } : s)),
@@ -288,11 +367,76 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
     showToast('Site details updated', 'success');
   };
 
+  const addSiteMember: CqmsContextValue['addSiteMember'] = (siteId, member) => {
+    if (currentUser.role !== 'Director') return denied();
+    const site = state.sites.find((s) => s.id === siteId);
+    if (!site || !member.userId.trim() || !member.name.trim()) return denied();
+    // Cho phép nhiều người cùng vai trò; chỉ chặn trùng đúng người.
+    if ((site.members ?? []).some((m) => m.userId === member.userId)) {
+      showToast('This user is already assigned to the site', 'warning');
+      return;
+    }
+    setState((prev) => ({
+      ...prev,
+      sites: prev.sites.map((s) =>
+        s.id === siteId
+          ? {
+              ...s,
+              members: [
+                ...(s.members ?? []),
+                { ...member, id: `mem-${Date.now()}` },
+              ],
+            }
+          : s
+      ),
+    }));
+    showToast(`Assigned ${member.name} to ${site.code}`, 'success');
+  };
+
+  const removeSiteMember: CqmsContextValue['removeSiteMember'] = (siteId, memberId) => {
+    if (currentUser.role !== 'Director') return denied();
+    setState((prev) => ({
+      ...prev,
+      sites: prev.sites.map((s) =>
+        s.id === siteId
+          ? { ...s, members: (s.members ?? []).filter((m) => m.id !== memberId) }
+          : s
+      ),
+    }));
+    showToast('Member removed from site', 'info');
+  };
+
+  const createChecklist: CqmsContextValue['createChecklist'] = (input) => {
+    const created: ChecklistTemplate = { ...input, id: `ckl-${Date.now()}` };
+    setState((prev) => ({ ...prev, checklists: [created, ...prev.checklists] }));
+    showToast(`Checklist ${created.code} created`, 'success');
+    return created;
+  };
+
+  const updateChecklist: CqmsContextValue['updateChecklist'] = (id, patch) => {
+    setState((prev) => ({
+      ...prev,
+      checklists: prev.checklists.map((c) => (c.id === id ? { ...c, ...patch } : c)),
+    }));
+    showToast('Checklist updated', 'success');
+  };
+
+  const deleteChecklist: CqmsContextValue['deleteChecklist'] = (id) => {
+    setState((prev) => ({ ...prev, checklists: prev.checklists.filter((c) => c.id !== id) }));
+    showToast('Checklist deleted', 'info');
+  };
+
   const createIssue = (input: Omit<Issue, 'id' | 'code' | 'history' | 'createdDisplay'>): Issue => {
     if (!canRecordFinding(currentUser.role)) return denied() as never;
     const project = state.projects.find((p) => p.id === input.projectId);
     const site = state.sites.find((s) => s.id === input.siteId);
-    if (!userScope.projects.some((p) => p.id === input.projectId) || !project || !site || site.projectId !== project.id) {
+    if (
+      !userScope.projects.some((p) => p.id === input.projectId) ||
+      !userScope.sites.some((s) => s.id === input.siteId) ||
+      !project ||
+      !site ||
+      site.projectId !== project.id
+    ) {
       return denied() as never;
     }
     const nextNum = 125 + state.issues.length;
@@ -301,6 +445,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
       ...input,
       id: `iss-${Date.now()}`,
       code,
+      reportedById: resolveUserIdByName(state.users, input.reportedBy),
       createdDisplay: formatShortDate(input.createdAt),
       history: [
         {
@@ -332,6 +477,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
           ? {
               ...iss,
               assignedTo: assignee,
+              assignedToId: resolveUserIdByName(state.users, assignee) ?? iss.assignedToId,
               status: iss.status === 'Pending Review' || iss.status === 'Draft' ? 'Assigned' : iss.status,
               history: [
                 {
@@ -373,6 +519,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
       locationSummary: `${issue.areaName} · ${issue.floorName} · ${issue.workItemName}`,
       description: issue.description,
       reporter: issue.reportedBy,
+      assignedToId: isAssigned ? resolveUserIdByName(state.users, assignedTo) : undefined,
       createdAt: issue.createdAt,
       createdDisplay: formatLongDate(issue.createdAt),
       updatedDisplay: formatShortDate(new Date().toISOString().slice(0, 10)),
@@ -408,6 +555,9 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
               relatedNcrId: newNcr.id,
               status: isAssigned ? 'In Progress' : i.status,
               assignedTo: isAssigned ? assignedTo : i.assignedTo,
+              assignedToId: isAssigned
+                ? resolveUserIdByName(state.users, assignedTo) ?? i.assignedToId
+                : i.assignedToId,
               history: [
                 {
                   id: `hist-${Date.now()}`,
@@ -432,6 +582,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
     const site = state.sites.find((s) => s.id === input.siteId);
     if (
       !userScope.projects.some((p) => p.id === input.projectId) ||
+      !userScope.sites.some((s) => s.id === input.siteId) ||
       !project ||
       !site ||
       site.projectId !== project.id ||
@@ -457,6 +608,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
       createdDisplay: formatLongDate(todayIso),
       updatedDisplay: formatShortDate(todayIso),
       assignedTo: input.assignedTo || 'Unassigned',
+      assignedToId: resolveUserIdByName(state.users, input.assignedTo || ''),
       assignedBy: currentUser.name,
       assignedDate: isAssigned ? formatLongDate(todayIso) : '—',
       dueDate: input.dueDate,
@@ -465,8 +617,10 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
       status: isAssigned ? 'Assigned' : 'Pending Review',
       verificationReviewer: currentUser.name,
       verificationResult: isAssigned ? 'Pending Remediation' : 'Awaiting Triage',
-      evidenceBefore: [],
+      evidenceBefore: input.evidenceBefore ?? [],
       evidenceAfter: [],
+      checklistId: input.checklistId,
+      failedItemIds: input.failedItemIds,
       history: [
         {
           id: `nh-${Date.now()}`,
@@ -518,6 +672,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
           ...n,
           status: nextStatus,
           assignedTo: nextAssignee,
+          assignedToId: resolveUserIdByName(state.users, nextAssignee) ?? n.assignedToId,
           assignedBy: currentUser.name,
           assignedDate: formatLongDate(todayIso),
           updatedDisplay: formatShortDate(todayIso),
@@ -556,6 +711,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
           ? {
               ...n,
               assignedTo: assignee,
+              assignedToId: resolveUserIdByName(state.users, assignee) ?? n.assignedToId,
               assignedBy: currentUser.name,
               assignedDate: formatLongDate(todayIso),
               dueDate,
@@ -797,7 +953,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
   const resetDemoData = () => {
     const fresh = { ...buildInitialPersistedState(), currentUserEmail: state.currentUserEmail };
     setState(fresh);
-    setRoute({ screen: 'dashboard' });
+    setRoute({ screen: defaultScreenFor(currentUser.role) });
     showToast('Sample portfolio data restored', 'info');
   };
 
@@ -807,6 +963,8 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
         state: userScope,
         currentUser,
         route,
+        selectedProjectId,
+        selectProject: setSelectedProjectId,
         toast,
         dismissToast,
         showToast,
@@ -818,6 +976,11 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
         archiveProject,
         createSite,
         updateSite,
+        addSiteMember,
+        removeSiteMember,
+        createChecklist,
+        updateChecklist,
+        deleteChecklist,
         createIssue,
         assignIssue,
         escalateIssueToNcr,

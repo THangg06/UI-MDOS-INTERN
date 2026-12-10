@@ -81,7 +81,7 @@ export function QualityReviewNcr() {
             <div>
               <h2 className="font-title text-base font-semibold text-on-surface">{t(ncr.title)}</h2>
               <p className="text-[13px] text-on-surface-variant">
-                {project?.code} / {site?.name.split('—')[0].trim()} · {ncr.locationSummary}
+                {project?.name} / {site?.name.split('—')[0].trim()} · {ncr.locationSummary}
               </p>
             </div>
             <div className="flex items-center gap-1 shrink-0 whitespace-nowrap">

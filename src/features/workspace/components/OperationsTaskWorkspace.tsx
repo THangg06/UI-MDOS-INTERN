@@ -11,7 +11,7 @@ export function OperationsTaskWorkspace() {
   const { t } = useLanguage();
   const {
     activeUser,
-    projects,
+    scopedProjects,
     records,
     updateNcrStatus,
     createRecord,
@@ -37,9 +37,9 @@ export function OperationsTaskWorkspace() {
     ncr041?.verificationNotes || 'Laser cover gauge confirmed 45mm–48mm along east face.'
   );
 
-  // Report Issue state
-  const [reportProjectId, setReportProjectId] = useState(projects[0]?.id || 'prj-1');
-  const [reportSiteId, setReportSiteId] = useState(projects[0]?.sites[0]?.id || 'site-1');
+  // Report Issue state — chỉ chọn được dự án/công trường trong phạm vi được phân công
+  const [reportProjectId, setReportProjectId] = useState(scopedProjects[0]?.id || 'prj-1');
+  const [reportSiteId, setReportSiteId] = useState(scopedProjects[0]?.sites[0]?.id || 'site-1');
   const [reportTitle, setReportTitle] = useState('Wall Cracks and Peeling Plaster');
   const [reportDescription, setReportDescription] = useState(
     'A wall has multiple cracks near the window area on Floor 2, and the plaster layer is peeling.'
@@ -160,7 +160,8 @@ export function OperationsTaskWorkspace() {
     });
   };
 
-  const selectedProjectObj = projects.find((p) => p.id === reportProjectId) || projects[0];
+  const selectedProjectObj =
+    scopedProjects.find((p) => p.id === reportProjectId) || scopedProjects[0];
 
   return (
     <main className="flex-1 p-4 lg:p-6 flex flex-col gap-6">
@@ -387,12 +388,12 @@ export function OperationsTaskWorkspace() {
                     onChange={(e) => {
                       const nextId = e.target.value;
                       setReportProjectId(nextId);
-                      const proj = projects.find((p) => p.id === nextId);
+                      const proj = scopedProjects.find((p) => p.id === nextId);
                       if (proj?.sites[0]) setReportSiteId(proj.sites[0].id);
                     }}
                     className="rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-[13px] text-on-surface"
                   >
-                    {projects.map((p) => (
+                    {scopedProjects.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.code} · {p.name.split(' — ')[0]}
                       </option>
@@ -404,7 +405,7 @@ export function OperationsTaskWorkspace() {
                     onChange={(e) => setReportSiteId(e.target.value)}
                     className="rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-[13px] text-on-surface"
                   >
-                    {selectedProjectObj.sites.map((s) => (
+                    {selectedProjectObj?.sites.map((s) => (
                       <option key={s.id} value={s.id}>
                         {s.code} · {s.name}
                       </option>

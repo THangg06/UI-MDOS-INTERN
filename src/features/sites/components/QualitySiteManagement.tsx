@@ -3,30 +3,27 @@ import { MapPinPlus, X } from 'lucide-react';
 import { QualityLayout } from '@/components/layout/QualityLayout';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { useQuality } from '@/features/quality/state/QualityContext';
-import { isReadOnlyRole } from '@/features/quality/roleUi';
-import { Site, WorkflowStatus } from '@/types/quality';
+import { Site, SiteStatus } from '@/types/quality';
 
 import { useLanguage } from '@/features/quality/i18n';
 export function QualitySiteManagement() {
   const { t } = useLanguage();
-  const { state, currentUser, route, navigate, createSite, updateSite } = useQuality();
-  const readOnly = isReadOnlyRole(currentUser.role);
+  const { state, route, navigate, createSite, updateSite } = useQuality();
+  // Chỉ Ban quản lý vào được màn này và có quyền tạo/sửa công trường.
+  const readOnly = false;
 
-  const selectedProject =
-    state.projects.find((p) => p.id === route.projectId) || state.projects[0];
-
-  const [projectFilterId, setProjectFilterId] = useState(selectedProject.id);
   const activeProject =
-    state.projects.find((p) => p.id === projectFilterId) || state.projects[0];
-  const projectSites = state.sites.filter((s) => s.projectId === activeProject.id);
+    state.projects.find((p) => p.id === route.projectId) || state.projects[0];
+  // Không có ô chọn dự án → hiển thị toàn bộ công trường của mọi dự án.
+  const projectSites = state.sites;
 
   const [modalMode, setModalMode] = useState<'add' | 'edit' | null>(null);
   const [editingSite, setEditingSite] = useState<Site | null>(null);
   const [siteCode, setSiteCode] = useState('');
   const [siteName, setSiteName] = useState('');
   const [siteAddress, setSiteAddress] = useState('');
-  const [siteManager, setSiteManager] = useState('');
-  const [siteStatus, setSiteStatus] = useState<WorkflowStatus>('In Progress');
+  const [siteDescription, setSiteDescription] = useState('');
+  const [siteStatus, setSiteStatus] = useState<SiteStatus>('Under Construction');
 
   const openAddModal = () => {
     setEditingSite(null);
@@ -34,8 +31,8 @@ export function QualitySiteManagement() {
     setSiteCode(`SITE-HCM-0${projectSites.length + 1}`);
     setSiteName('');
     setSiteAddress(activeProject.location);
-    setSiteManager('Nguyen Van Minh');
-    setSiteStatus('In Progress');
+    setSiteDescription('');
+    setSiteStatus('Under Construction');
   };
 
   const openEditModal = (site: Site) => {
@@ -44,7 +41,7 @@ export function QualitySiteManagement() {
     setSiteCode(site.code);
     setSiteName(site.name);
     setSiteAddress(site.address);
-    setSiteManager(site.manager);
+    setSiteDescription(site.description ?? '');
     setSiteStatus(site.status);
   };
 
@@ -57,7 +54,7 @@ export function QualitySiteManagement() {
         projectId: activeProject.id,
         name: siteName.trim(),
         address: siteAddress.trim() || activeProject.location,
-        manager: siteManager.trim() || 'Nguyen Van Minh',
+        description: siteDescription.trim(),
         status: siteStatus,
       });
     } else if (modalMode === 'edit' && editingSite) {
@@ -65,7 +62,7 @@ export function QualitySiteManagement() {
         code: siteCode.trim().toUpperCase(),
         name: siteName.trim(),
         address: siteAddress.trim(),
-        manager: siteManager.trim(),
+        description: siteDescription.trim(),
         status: siteStatus,
       });
     }
@@ -73,42 +70,13 @@ export function QualitySiteManagement() {
   };
 
   return (
-    <QualityLayout
-      activeNav="sites"
-      breadcrumbs={[
-        { label: 'Projects', onClick: () => navigate({ screen: 'projects' }) },
-        {
-          label: activeProject.code,
-          onClick: () => navigate({ screen: 'project-details', projectId: activeProject.id }),
-        },
-        { label: 'Sites' },
-      ]}
-      contextBadge={activeProject.name}
-      contextIcon="apartment"
-    >
+    <QualityLayout activeNav="sites" breadcrumbs={[{ label: 'Site Management' }]}>
       {/* Page Header */}
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="font-headline text-2xl font-semibold text-on-surface">{t("Site Management")}</h1>
-          <p className="text-sm text-on-surface-variant mt-1">
-            {t("Sites belonging to")} {activeProject.code} — {activeProject.name}
-          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <select
-            aria-label={t("Select Project")}
-            value={activeProject.id}
-            onChange={(e) => setProjectFilterId(e.target.value)}
-            className="rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 text-[13px] text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-          >
-            {state.projects
-              .filter((p) => p.status !== 'Archived')
-              .map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.code} — {p.name}
-                </option>
-              ))}
-          </select>
           {!readOnly && <button
             type="button"
             onClick={openAddModal}
@@ -144,9 +112,6 @@ export function QualitySiteManagement() {
                 <th scope="col" className="px-4 py-3 text-xs font-semibold text-on-surface-variant whitespace-nowrap">
                   {t("Status")}
                 </th>
-                <th scope="col" className="px-4 py-3 text-xs font-semibold text-on-surface-variant text-right whitespace-nowrap">
-                  {t("Actions")}
-                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant">
@@ -155,7 +120,13 @@ export function QualitySiteManagement() {
                   (i) => i.siteId === site.id && i.status !== 'Verified / Closed'
                 ).length;
                 return (
-                  <tr key={site.id} className="hover:bg-surface-container-low/50 transition-colors">
+                  <tr
+                    key={site.id}
+                    onClick={() =>
+                      navigate({ screen: 'site-details', projectId: activeProject.id, siteId: site.id })
+                    }
+                    className="hover:bg-surface-container-low/50 transition-colors cursor-pointer"
+                  >
                     <td className="px-4 py-3 font-mono text-[13px] text-primary tabular-nums whitespace-nowrap">
                       {site.code}
                     </td>
@@ -164,37 +135,15 @@ export function QualitySiteManagement() {
                     </td>
                     <td className="px-4 py-3 text-[13px] text-on-surface-variant">{site.address}</td>
                     <td className="px-4 py-3 text-[13px] text-on-surface whitespace-nowrap">
-                      {site.manager}
+                      {(site.members ?? []).find((m) => m.role === 'Site Manager')?.name ||
+                        site.manager ||
+                        '—'}
                     </td>
                     <td className="px-4 py-3 font-mono text-[13px] text-on-surface tabular-nums whitespace-nowrap">
                       {openIssues}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <StatusBadge status={site.status} />
-                    </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            navigate({
-                              screen: 'site-details',
-                              projectId: activeProject.id,
-                              siteId: site.id,
-                            })
-                          }
-                          className="px-2.5 py-1 rounded border border-outline-variant text-xs font-semibold text-on-surface hover:bg-surface-container-low"
-                        >
-                          {t("View Site")}
-                        </button>
-                        {!readOnly && <button
-                          type="button"
-                          onClick={() => openEditModal(site)}
-                          className="px-2.5 py-1 rounded border border-outline-variant text-xs font-semibold text-on-surface hover:bg-surface-container-low"
-                        >
-                          {t("Edit Site")}
-                        </button>}
-                      </div>
                     </td>
                   </tr>
                 );
@@ -248,7 +197,7 @@ export function QualitySiteManagement() {
                   {modalMode === 'add' ? t('Add Site') : `Edit Site — ${editingSite?.code}`}
                 </h2>
                 <p className="text-[13px] text-on-surface-variant">
-                  {t("Project:")} {activeProject.code} — {activeProject.name}
+                  {t("Project:")} {activeProject.name}
                 </p>
               </div>
               <button
@@ -294,31 +243,28 @@ export function QualitySiteManagement() {
                   className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-semibold text-on-surface">{t("Site Manager")}</span>
-                  <input
-                    type="text"
-                    required
-                    value={siteManager}
-                    onChange={(e) => setSiteManager(e.target.value)}
-                    className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="text-xs font-semibold text-on-surface">{t("Status")}</span>
-                  <select
-                    value={siteStatus}
-                    onChange={(e) => setSiteStatus(e.target.value as WorkflowStatus)}
-                    className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                  >
-                    <option value="In Progress">{t("In Progress")}</option>
-                    <option value="Pending Review">{t("Pending Review")}</option>
-                    <option value="Resolved">{t("Resolved")}</option>
-                    <option value="Verified / Closed">{t("Verified / Closed")}</option>
-                  </select>
-                </label>
-              </div>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs font-semibold text-on-surface">{t("Status")}</span>
+                <select
+                  value={siteStatus}
+                  onChange={(e) => setSiteStatus(e.target.value as SiteStatus)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                >
+                  <option value="Pending Start">{t("Pending Start")}</option>
+                  <option value="Under Construction">{t("Under Construction")}</option>
+                  <option value="Handed Over">{t("Handed Over")}</option>
+                </select>
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-xs font-semibold text-on-surface">{t("Description")}</span>
+                <textarea
+                  rows={3}
+                  value={siteDescription}
+                  onChange={(e) => setSiteDescription(e.target.value)}
+                  placeholder={t("Additional information about this site...")}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-y"
+                />
+              </label>
               <div className="pt-3 border-t border-outline-variant flex items-center justify-end gap-2">
                 <button
                   type="button"

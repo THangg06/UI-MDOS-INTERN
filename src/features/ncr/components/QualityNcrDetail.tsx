@@ -1,6 +1,7 @@
 import { useLanguage } from '@/features/quality/i18n';
 import React, { useState } from 'react';
 import {
+  AlertTriangle,
   ArrowUpRight,
   Camera,
   CheckCircle2,
@@ -36,6 +37,11 @@ export function QualityNcrDetail() {
   const ncr = state.ncrs.find((n) => n.id === route.ncrId) || state.ncrs[0];
   const project = state.projects.find((p) => p.id === ncr.projectId);
   const site = state.sites.find((s) => s.id === ncr.siteId);
+  // Bộ checklist NCR dựa vào + các điều chưa đạt (nếu có).
+  const surveyChecklist = state.checklists.find((c) => c.id === ncr.checklistId);
+  const failedChecklistItems = surveyChecklist
+    ? surveyChecklist.items.filter((i) => (ncr.failedItemIds ?? []).includes(i.id))
+    : [];
 
   const [assignOpen, setAssignOpen] = useState(false);
   const [assignee, setAssignee] = useState(
@@ -122,7 +128,7 @@ export function QualityNcrDetail() {
             {t(ncr.title)}
           </h1>
           <p className="text-[13px] text-on-surface-variant">
-            {project?.code} · {project?.name} / {site?.code} · {site?.name}
+            {project?.name} / {site?.name}
           </p>
         </div>
 
@@ -273,7 +279,7 @@ export function QualityNcrDetail() {
             <h2 className="font-title text-base font-semibold text-on-surface">
               {t("1. NCR Information")}
             </h2>
-            <p className="text-sm text-on-surface-variant leading-relaxed text-pretty">
+            <p className="text-sm text-on-surface-variant leading-relaxed text-pretty whitespace-pre-line">
               {t(ncr.description)}
             </p>
             <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-outline-variant">
@@ -295,6 +301,54 @@ export function QualityNcrDetail() {
               </div>
             </dl>
           </article>
+
+          {/* 2. Checklist — NCR dựa trên bộ checklist nào và mắc lỗi ở những điều nào */}
+          {surveyChecklist && (
+            <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-title text-base font-semibold text-on-surface">
+                  {t('Based Checklist')}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => navigate({ screen: 'checklists' })}
+                  className="text-xs font-medium text-primary hover:underline whitespace-nowrap"
+                >
+                  {t('Checklist Management')}
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[13px] text-primary px-2 py-0.5 rounded bg-primary-90/50">
+                  {surveyChecklist.code}
+                </span>
+                <span className="text-[13px] font-medium text-on-surface">{surveyChecklist.name}</span>
+              </div>
+              <p className="text-xs text-on-surface-variant">
+                {t('Legal basis')}: {surveyChecklist.legalRefs || '—'}
+              </p>
+              {failedChecklistItems.length > 0 ? (
+                <div className="rounded-md border border-error/40 bg-error-container/20 divide-y divide-error/30 overflow-hidden">
+                  <div className="px-3 py-2 text-[11px] font-semibold text-on-error-container flex items-center gap-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
+                    {t('Failed items in this checklist')}
+                  </div>
+                  {failedChecklistItems.map((item) => (
+                    <div key={item.id} className="px-3 py-2.5 flex items-start gap-2.5">
+                      <AlertTriangle className="w-4 h-4 text-error shrink-0 mt-0.5" aria-hidden="true" />
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-[13px] text-on-surface">{item.content}</span>
+                        {item.legalRef && (
+                          <span className="text-[11px] text-on-surface-variant">{item.legalRef}</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-on-surface-variant">{t('No failed items recorded.')}</p>
+              )}
+            </article>
+          )}
 
           {/* 3. Corrective Action */}
           <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3">

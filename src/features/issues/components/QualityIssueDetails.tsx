@@ -51,7 +51,10 @@ export function QualityIssueDetails() {
     <QualityLayout
       activeNav="issue-details"
       breadcrumbs={[
-        { label: 'Issues & Incidents', onClick: () => navigate({ screen: 'issues' }) },
+        {
+          label: currentUser.role === 'Technical Officer' ? 'My Records' : 'Issues & Incidents',
+          onClick: () => navigate({ screen: currentUser.role === 'Technical Officer' ? 'my-records' : 'issues' }),
+        },
         { label: issue.code },
       ]}
       contextBadge={site ? site.name.split('—')[0].trim() : t('Site Record')}
@@ -153,25 +156,15 @@ export function QualityIssueDetails() {
             </h2>
             <div className="flex flex-wrap items-center gap-1.5 text-[13px]">
               {project && (
-                <button
-                  type="button"
-                  onClick={() => navigate({ screen: 'project-details', projectId: project.id })}
-                  className="px-2.5 py-1 rounded bg-surface border border-outline-variant text-xs font-semibold text-on-surface hover:border-primary hover:text-primary transition-colors"
-                >
-                  {project.code} · {project.name.split('—')[0].trim()}
-                </button>
+                <span className="px-2.5 py-1 rounded bg-surface border border-outline-variant text-xs font-semibold text-on-surface">
+                  {project.name}
+                </span>
               )}
               <ChevronRight className="w-4 h-4 text-outline shrink-0" aria-hidden="true" />
               {site && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate({ screen: 'site-details', projectId: site.projectId, siteId: site.id })
-                  }
-                  className="px-2.5 py-1 rounded bg-surface border border-outline-variant text-xs font-semibold text-on-surface hover:border-primary hover:text-primary transition-colors"
-                >
+                <span className="px-2.5 py-1 rounded bg-surface border border-outline-variant text-xs font-semibold text-on-surface">
                   {site.name.split('—')[0].trim()}
-                </button>
+                </span>
               )}
               <ChevronRight className="w-4 h-4 text-outline shrink-0" aria-hidden="true" />
               <span className="px-2.5 py-1 rounded bg-surface border border-outline-variant text-xs font-semibold text-on-surface">

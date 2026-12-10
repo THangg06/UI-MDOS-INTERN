@@ -40,15 +40,54 @@ export interface AreaNode {
   floors: FloorNode[];
 }
 
+// Thành viên được Ban quản lý phân công vào công trường.
+// Module quản lý bộ checklist (lấy căn cứ từ quy định pháp luật).
+export type ChecklistCategory =
+  | 'building'   // Nhà cao tầng — bê tông cốt thép
+  | 'road'       // Đường ô tô
+  | 'bridge'     // Cầu
+  | 'metro'      // Đường sắt đô thị
+  | 'drainage'   // Cấp thoát nước
+  | 'safety';    // An toàn lao động & PPE
+
+export interface ChecklistItem {
+  id: string;
+  content: string;   // Tiêu chí kiểm tra
+  legalRef: string;  // Căn cứ pháp lý (QCVN/TCVN/Nghị định...)
+}
+
+export interface ChecklistTemplate {
+  id: string;
+  code: string;
+  name: string;
+  category: ChecklistCategory;
+  legalRefs: string; // Danh mục văn bản áp dụng cho cả bộ
+  items: ChecklistItem[];
+}
+
+export interface SiteMember {
+  id: string;
+  userId: string;
+  name: string;
+  role: UserAccount['role'];
+  assignedDate: string; // ISO YYYY-MM-DD
+}
+
+// Trạng thái công trường (form tạo/sửa của Ban quản lý).
+export type SiteStatus = 'Pending Start' | 'Under Construction' | 'Handed Over';
+
 export interface Site {
   id: string;
   code: string;
   projectId: string;
   name: string;
   address: string;
-  manager: string;
-  status: WorkflowStatus;
+  // Không còn nhập trong form; Chỉ huy trưởng được quản lý qua tab Thành viên.
+  manager?: string;
+  description?: string;
+  status: SiteStatus;
   areas: AreaNode[];
+  members?: SiteMember[];
 }
 
 export interface Project {
@@ -97,7 +136,9 @@ export interface Issue {
   locationNote: string;
   description: string;
   reportedBy: string;
+  reportedById?: string; // Ghép theo userId (ưu tiên) thay vì theo tên.
   assignedTo: string;
+  assignedToId?: string;
   status: WorkflowStatus;
   createdAt: string; // ISO YYYY-MM-DD
   createdDisplay: string; // e.g. Dec 03
@@ -124,12 +165,16 @@ export interface Ncr {
   createdDisplay: string;
   updatedDisplay: string;
   assignedTo: string;
+  assignedToId?: string; // Ghép theo userId (ưu tiên) thay vì theo tên.
   assignedBy: string;
   assignedDate: string;
   dueDate: string; // ISO YYYY-MM-DD
   dueDisplay: string;
   isOverdue: boolean;
   status: WorkflowStatus;
+  // NCR lập từ bộ checklist: tham chiếu bộ + các điều chưa đạt (để xem ở chi tiết NCR).
+  checklistId?: string;
+  failedItemIds?: string[];
   correctiveAction?: string;
   rootCause?: string;
   technicalReference?: string;
@@ -189,24 +234,31 @@ export interface WorkspaceSettings {
   slaTargetDaysCritical: number;
 }
 
+// Menu screens per role + shared detail screens. Placeholders are rendered by PlaceholderScreen.
 export type ScreenName =
   | 'login'
-  | 'dashboard'
-  | 'work-queue'
-  | 'projects'
-  | 'project-details'
-  | 'sites'
-  | 'site-details'
-  | 'issues'
-  | 'create-issue'
+  // Ban quản lý (Director)
+  | 'overview' // [GIỮ CHỖ] Tổng quan
+  | 'sites' // [CÓ] Quản lý công trường — danh sách + tạo/sửa
+  | 'site-details' // [CÓ] chi tiết (Thông tin / Thành viên GIỮ CHỖ)
+  | 'users-admin' // [GIỮ CHỖ] Quản lý người dùng
+  | 'ncr-admin' // [GIỮ CHỖ] Quản lý NCR
+  // QA/QC Engineer
+  | 'ncr' // [CÓ] Quản lý NCR — danh sách NCR theo trạng thái
+  | 'checklists' // [CÓ] Quản lý bộ checklist
+  // Chỉ huy trưởng (Site Manager)
+  | 'ncr-site' // [GIỮ CHỖ] Quản lý NCR
+  // Cán bộ kỹ thuật (Technical Officer)
+  | 'create-issue' // [CÓ] Ghi nhận mới — trang mặc định
+  | 'ppe-check' // [GIỮ CHỖ] Kiểm tra PPE
+  | 'my-records' // [CÓ] Ghi nhận của tôi
+  | 'my-tasks' // [GIỮ CHỖ] Việc cần khắc phục
+  // Detail / shared
+  | 'issues' // [CÓ] danh sách ghi nhận lỗi (tab Chờ đối chiếu + Ghi nhận của tôi)
   | 'issue-details'
-  | 'ncr'
   | 'ncr-detail'
   | 'review-ncr'
-  | 'ai-ppe'
-  | 'reports'
-  | 'users'
-  | 'settings';
+  | 'account'; // [GIỮ CHỖ] Tài khoản của tôi
 
 export interface ScreenRoute {
   screen: ScreenName;
@@ -215,4 +267,5 @@ export interface ScreenRoute {
   issueId?: string;
   ncrId?: string;
   initialStatusFilter?: string;
+  checklistId?: string;
 }

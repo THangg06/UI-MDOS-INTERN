@@ -22,9 +22,11 @@ interface AiSuggestion {
 
 export function QualityCreateIssue() {
   const { t } = useLanguage();
-  const { state, currentUser, route, navigate, createIssue, showToast } = useQuality();
+  const { state, currentUser, route, navigate, createIssue, showToast, selectedProjectId } = useQuality();
 
-  const initialProjectId = route.projectId || state.projects[0]?.id || 'prj-vn-01';
+  // Màn ghi nhận mới của Cán bộ kỹ thuật tự lấy công trường đang chọn.
+  const initialProjectId =
+    route.projectId || selectedProjectId || state.projects[0]?.id || 'prj-vn-01';
   const initialSites = state.sites.filter((s) => s.projectId === initialProjectId);
   const initialSite =
     state.sites.find((s) => s.id === route.siteId) || initialSites[0] || state.sites[0];
@@ -295,8 +297,8 @@ export function QualityCreateIssue() {
     <QualityLayout
       activeNav="create-issue"
       breadcrumbs={[
-        { label: 'Issues & Incidents', onClick: () => navigate({ screen: 'issues' }) },
-        { label: 'Create Issue' },
+        { label: 'Quality Records' },
+        { label: 'New Record' },
       ]}
       contextBadge={selectedSite ? selectedSite.name.split('—')[0].trim() : t('New Field Report')}
       contextIcon="location"
@@ -449,7 +451,7 @@ export function QualityCreateIssue() {
                 >
                   {state.projects.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.code} — {p.name.split('—')[0].trim()}
+                      {p.name}
                     </option>
                   ))}
                 </select>
@@ -668,7 +670,7 @@ export function QualityCreateIssue() {
           <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-outline-variant">
             <button
               type="button"
-              onClick={() => navigate({ screen: 'issues' })}
+              onClick={() => navigate({ screen: 'my-records' })}
               className="px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface text-sm font-medium hover:bg-surface-container-low"
             >
               {t("Cancel")}

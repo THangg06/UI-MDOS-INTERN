@@ -11,10 +11,10 @@ import {
   Wrench,
   XCircle,
 } from 'lucide-react';
-import { ProjectStatus, Severity, WorkflowStatus } from '@/types/quality';
+import { ProjectStatus, Severity, SiteStatus, WorkflowStatus } from '@/types/quality';
 
 interface StatusBadgeProps {
-  status: WorkflowStatus | ProjectStatus;
+  status: WorkflowStatus | ProjectStatus | SiteStatus;
   compact?: boolean;
 }
 
@@ -55,6 +55,19 @@ export function StatusBadge({ status, compact = false }: StatusBadgeProps) {
     case 'Archived':
       classes = 'bg-surface-variant text-on-surface-variant';
       Icon = Clock;
+      break;
+    // Trạng thái công trường
+    case 'Pending Start':
+      classes = 'bg-info-container text-on-info-container';
+      Icon = Clock;
+      break;
+    case 'Under Construction':
+      classes = 'bg-primary-90 text-primary-10';
+      Icon = RefreshCw;
+      break;
+    case 'Handed Over':
+      classes = 'bg-success-container text-on-success-container';
+      Icon = ShieldCheck;
       break;
     case 'Draft':
     default:

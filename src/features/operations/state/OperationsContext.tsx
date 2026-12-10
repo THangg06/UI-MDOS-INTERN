@@ -44,6 +44,8 @@ interface CqmsContextValue {
   users: CqmsUser[];
   saveUser: (user: Omit<CqmsUser, 'id' | 'initials' | 'createdDate'> & { id?: string }) => void;
   projects: Project[];
+  // Danh sách dự án/công trường trong phạm vi phân công của user đang đóng vai (để chọn khi tạo hồ sơ).
+  scopedProjects: Project[];
   records: QualityRecord[];
   createRecord: (
     draft: IssueDraft,
@@ -185,6 +187,36 @@ export function OperationsProvider({ children }: { children: React.ReactNode }) 
     () => state.users.find((u) => u.id === state.activeUserId) || state.users[0],
     [state.users, state.activeUserId]
   );
+
+  // Dữ liệu chỉ hiện trong phạm vi công trường được phân công (scopes của user đang đóng vai).
+  // Ban quản lý (allProjectsReadOnly) xem tất cả, chỉ đọc.
+  const scopedData = useMemo(() => {
+    if (activeUser.allProjectsReadOnly) {
+      return { records: state.records, ppeDetections: state.ppeDetections };
+    }
+    const allowedProjects = new Set(activeUser.scopes.map((s) => s.projectId));
+    const allowedSites = new Set(activeUser.scopes.flatMap((s) => s.siteIds));
+    const allowedSiteNames = new Set(
+      state.projects
+        .filter((p) => allowedProjects.has(p.id))
+        .flatMap((p) => p.sites.filter((st) => allowedSites.has(st.id)).map((st) => st.name))
+    );
+    return {
+      records: state.records.filter((r) => allowedProjects.has(r.projectId) && allowedSites.has(r.siteId)),
+      ppeDetections: state.ppeDetections.filter(
+        (d) => allowedProjects.has(d.projectId) && allowedSiteNames.has(d.siteName)
+      ),
+    };
+  }, [activeUser, state.records, state.ppeDetections, state.projects]);
+
+  const scopedProjects = useMemo(() => {
+    if (activeUser.allProjectsReadOnly) return state.projects;
+    const allowedProjects = new Set(activeUser.scopes.map((s) => s.projectId));
+    const allowedSites = new Set(activeUser.scopes.flatMap((s) => s.siteIds));
+    return state.projects
+      .filter((p) => allowedProjects.has(p.id))
+      .map((p) => ({ ...p, sites: p.sites.filter((st) => allowedSites.has(st.id)) }));
+  }, [activeUser, state.projects]);
 
   const navigate = (
     route: RouteId,
@@ -420,13 +452,17 @@ export function OperationsProvider({ children }: { children: React.ReactNode }) 
     });
   };
 
-  // Keep baseline 148 issues + dynamic additions so sidebar count updates realistically
-  const addedCount = Math.max(0, state.records.length - INITIAL_RECORDS.length);
-  const totalIssueCount = 148 + addedCount;
+  // Keep baseline 148 issues + dynamic additions so sidebar count updates realistically.
+  // Baseline tính trên dữ liệu trong phạm vi phân công để khớp danh sách đang hiển thị.
+  const baselineRecords = activeUser.allProjectsReadOnly
+    ? INITIAL_RECORDS
+    : INITIAL_RECORDS.filter((r) =>
+        activeUser.scopes.some((s) => s.projectId === r.projectId && s.siteIds.includes(r.siteId))
+      );
+  const addedCount = Math.max(0, scopedData.records.length - baselineRecords.length);
+  const totalIssueCount = baselineRecords.length + addedCount;
   const openNcrCount =
-    18 +
-    state.records.filter((r) => r.kind === 'NCR' && r.status !== 'Closed').length -
-    INITIAL_RECORDS.filter((r) => r.kind === 'NCR' && r.status !== 'Closed').length;
+    scopedData.records.filter((r) => r.kind === 'NCR' && r.status !== 'Closed').length;
 
   return (
     <OperationsContext.Provider
@@ -441,10 +477,11 @@ export function OperationsProvider({ children }: { children: React.ReactNode }) 
         users: state.users,
         saveUser,
         projects: state.projects,
-        records: state.records,
+        scopedProjects,
+        records: scopedData.records,
         createRecord,
         updateNcrStatus,
-        ppeDetections: state.ppeDetections,
+        ppeDetections: scopedData.ppeDetections,
         confirmPpeDetection,
         rejectPpeDetection,
         markPpeNeedsReview,
