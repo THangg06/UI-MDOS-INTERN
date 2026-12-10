@@ -228,26 +228,31 @@ const VI: Record<string, string> = {
   'Based Checklist': 'Bộ checklist áp dụng',
   'Failed items in this checklist': 'Các điều chưa đạt trong checklist',
   'No failed items recorded.': 'Không ghi nhận điều chưa đạt nào.',
+  // phân trang & từ ghép
+  'of': '/',
+  'in': 'trong',
+  'sites': 'công trường',
 };
 
 // Labels shown the same in every language.
 const ALL: Record<string, string> = {};
 
 const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (s: string) => string }>({
-  lang: 'en',
+  lang: 'vi',
   setLang: () => {},
   t: (s) => s,
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Mặc định tiếng Việt; chỉ về 'en' nếu người dùng đã chọn rõ ràng trước đó.
-  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem(KEY) === 'en' ? 'en' : 'vi'));
+  // Hệ thống hiển thị duy nhất tiếng Việt; chọn English chỉ hiện thông báo
+  // "Tính năng đang phát triển" (xử lý trong LanguageSelect).
+  const [lang] = useState<Lang>('vi');
   useEffect(() => {
-    localStorage.setItem(KEY, lang);
+    localStorage.setItem(KEY, 'vi');
     document.documentElement.lang = lang;
   }, [lang]);
-  const t = (s: string) => ALL[s] ?? (lang === 'vi' ? VI[s] ?? VI_EXTRA[s] ?? s : s);
-  return <Ctx.Provider value={{ lang, setLang, t }}>{children}</Ctx.Provider>;
+  const t = (s: string) => ALL[s] ?? VI[s] ?? VI_EXTRA[s] ?? s;
+  return <Ctx.Provider value={{ lang, setLang: () => {}, t }}>{children}</Ctx.Provider>;
 }
 
 export const useLanguage = () => useContext(Ctx);
@@ -291,8 +296,9 @@ const LANG_OPTIONS: Array<{ code: Lang; label: string; Flag: () => ReactNode }> 
 ];
 
 export function LanguageSelect({ className = '' }: { className?: string }) {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [notice, setNotice] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   // Đóng khi click ra ngoài.
@@ -305,7 +311,14 @@ export function LanguageSelect({ className = '' }: { className?: string }) {
     return () => document.removeEventListener('mousedown', onDocClick);
   }, [open]);
 
-  const active = LANG_OPTIONS.find((o) => o.code === lang) ?? LANG_OPTIONS[0];
+  // Tự ẩn thông báo sau 3 giây.
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(false), 3000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  const active = LANG_OPTIONS.find((o) => o.code === lang) ?? LANG_OPTIONS[1];
 
   return (
     <div ref={rootRef} className={`relative shrink-0 ${className}`}>
@@ -322,31 +335,54 @@ export function LanguageSelect({ className = '' }: { className?: string }) {
         <ChevronDown className={`w-3.5 h-3.5 text-on-surface-variant transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
 
+      {notice && (
+        <div
+          role="status"
+          className="absolute right-0 top-full mt-1.5 z-50 px-3 py-2 rounded-md border border-secondary/40 bg-warning-container/60 text-on-surface shadow-lg whitespace-nowrap text-xs font-medium"
+        >
+          {t('Feature under development')}
+        </div>
+      )}
+
       {open && (
         <div
           role="listbox"
           aria-label={t('Language')}
           className="absolute right-0 mt-1.5 w-44 bg-surface-container-lowest border border-outline-variant rounded-md shadow-lg z-50 py-1"
         >
-          {LANG_OPTIONS.map(({ code, label, Flag }) => (
-            <button
-              key={code}
-              type="button"
-              role="option"
-              aria-selected={lang === code}
-              onClick={() => {
-                setLang(code);
-                setOpen(false);
-              }}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 text-[13px] font-medium text-left transition-colors ${
-                lang === code ? 'bg-surface-container-low text-primary' : 'text-on-surface hover:bg-surface-container-low'
-              }`}
-            >
-              <Flag />
-              <span className="flex-1 truncate">{label}</span>
-              {lang === code && <Check className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />}
-            </button>
-          ))}
+          {LANG_OPTIONS.map(({ code, label, Flag }) => {
+            // Tiếng Việt là ngôn ngữ duy nhất; chọn English chỉ hiện thông báo.
+            const disabled = code === 'en';
+            return (
+              <button
+                key={code}
+                type="button"
+                role="option"
+                aria-selected={lang === code}
+                aria-disabled={disabled}
+                onClick={() => {
+                  if (disabled) {
+                    setNotice(true);
+                    setOpen(false);
+                    return;
+                  }
+                  setOpen(false);
+                }}
+                className={`w-full flex items-center gap-2.5 px-3 py-2 text-[13px] font-medium text-left transition-colors ${
+                  lang === code
+                    ? 'bg-surface-container-low text-primary'
+                    : disabled
+                      ? 'text-on-surface-variant/60 hover:bg-surface-container-low'
+                      : 'text-on-surface hover:bg-surface-container-low'
+                }`}
+              >
+                <Flag />
+                <span className="flex-1 truncate">{label}</span>
+                {disabled && <span className="text-[10px] text-on-surface-variant">Sắp có</span>}
+                {lang === code && <Check className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>
