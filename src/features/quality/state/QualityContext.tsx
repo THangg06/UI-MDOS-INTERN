@@ -46,6 +46,7 @@ interface CqmsContextValue {
   archiveProject: (id: string) => void;
   createSite: (input: Omit<Site, 'id' | 'areas'>) => Site;
   updateSite: (id: string, patch: Partial<Site>) => void;
+  deleteSite: (id: string) => void;
   addSiteMember: (siteId: string, member: { userId: string; name: string; role: UserAccount['role']; assignedDate: string }) => void;
   removeSiteMember: (siteId: string, memberId: string) => void;
   createIssue: (input: Omit<Issue, 'id' | 'code' | 'history' | 'createdDisplay'>) => Issue;
@@ -324,6 +325,7 @@ export function QualityProvider({ children }: { children: React.ReactNode }) {
         archiveProject,
         createSite,
         updateSite,
+        deleteSite: core.deleteSite,
         addSiteMember: core.addSiteMember,
         removeSiteMember: core.removeSiteMember,
         createIssue,

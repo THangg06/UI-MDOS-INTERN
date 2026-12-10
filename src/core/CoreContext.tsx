@@ -85,6 +85,7 @@ interface CoreContextValue {
   archiveProject: (id: string) => void;
   createSite: (input: Omit<Site, 'id' | 'areas'>) => Site;
   updateSite: (id: string, patch: Partial<Site>) => void;
+  deleteSite: (id: string) => void;
   addSiteMember: (siteId: string, member: { userId: string; name: string; role: UserAccount['role']; assignedDate: string }) => void;
   removeSiteMember: (siteId: string, memberId: string) => void;
   updateUser: (userId: string, patch: Partial<Pick<UserAccount, 'name' | 'email' | 'role' | 'status'>>) => void;
@@ -273,6 +274,10 @@ const SITE_STATUS_MAP: Record<string, SiteStatus> = {
 };
 
 function migrateSiteStatus(status: string): SiteStatus {
+  // Trạng thái mới (3 loại đã chốt) giữ nguyên — chỉ đổi tên trạng thái cũ.
+  if (status === 'Pending Start' || status === 'Under Construction' || status === 'Handed Over') {
+    return status;
+  }
   return SITE_STATUS_MAP[status] ?? 'Under Construction';
 }
 
@@ -438,6 +443,22 @@ export function CoreProvider({ children }: { children: React.ReactNode }) {
       sites: prev.sites.map((s) => (s.id === id ? { ...s, ...patch } : s)),
     }));
     showToast('Site details updated', 'success');
+  };
+
+  // Xóa công trình — chỉ cho phép với công trường ở trạng thái Chờ khởi công.
+  const deleteSite = (id: string) => {
+    if (currentUser.role !== 'Director') return denied() as never;
+    const site = state.sites.find((s) => s.id === id);
+    if (!site) return denied() as never;
+    if (site.status !== 'Pending Start') {
+      showToast('Only sites pending start can be deleted', 'warning');
+      return denied() as never;
+    }
+    setState((prev) => ({
+      ...prev,
+      sites: prev.sites.filter((s) => s.id !== id),
+    }));
+    showToast(`Site ${site.code} deleted`, 'warning');
   };
 
   const addSiteMember: CoreContextValue['addSiteMember'] = (siteId, member) => {
@@ -1284,6 +1305,7 @@ export function CoreProvider({ children }: { children: React.ReactNode }) {
         archiveProject,
         createSite,
         updateSite,
+        deleteSite,
         addSiteMember,
         removeSiteMember,
         updateUser,

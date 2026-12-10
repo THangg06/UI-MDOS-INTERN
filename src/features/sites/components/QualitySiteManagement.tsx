@@ -8,7 +8,7 @@ import { Site, SiteStatus } from '@/types/quality';
 import { useLanguage } from '@/features/quality/i18n';
 export function QualitySiteManagement() {
   const { t } = useLanguage();
-  const { state, route, navigate, createSite, updateSite } = useQuality();
+  const { state, route, navigate, createSite, updateSite, deleteSite } = useQuality();
   // Chỉ Ban quản lý vào được màn này và có quyền tạo/sửa công trường.
   const readOnly = false;
 
@@ -112,6 +112,12 @@ export function QualitySiteManagement() {
                 <th scope="col" className="px-4 py-3 text-xs font-semibold text-on-surface-variant whitespace-nowrap">
                   {t("Status")}
                 </th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold text-on-surface-variant whitespace-nowrap">
+                  {t("Actions")}
+                </th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold text-on-surface-variant whitespace-nowrap">
+                  {t("Actions")}
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant">
@@ -144,6 +150,25 @@ export function QualitySiteManagement() {
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <StatusBadge status={site.status} />
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      {/* Chỉ cho xóa công trường ở trạng thái Chờ khởi công */}
+                      {site.status === 'Pending Start' ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (window.confirm(`${t('Delete site')} ${site.code}?`)) {
+                              deleteSite(site.id);
+                            }
+                          }}
+                          className="px-2.5 py-1 rounded border border-error/40 text-error text-xs font-semibold hover:bg-error-container/30 transition-colors"
+                        >
+                          {t("Delete")}
+                        </button>
+                      ) : (
+                        <span className="text-[13px] text-on-surface-variant">—</span>
+                      )}
                     </td>
                   </tr>
                 );
